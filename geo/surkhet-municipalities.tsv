@@ -1,0 +1,11 @@
+# location municipality<TAB>OSM admin_level 7 relation[<TAB>exact OSM name when spelled differently]. Verified by geo/surkhet.py against the PBF:
+# tag check, containment in district relation 4586369 and full district coverage.
+Barahtal	10488783
+Bheriganga	10488780
+Birendranagar	10488781
+Chaukune	10488784	Chaukure
+Chingad	10488777
+Gurbhakot	10488778
+Lekbeshi	10488779
+Panchpuri	10488782
+Simta	10488776
