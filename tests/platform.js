@@ -134,7 +134,7 @@ module.exports = async function platform(origin, token, db, app) {
     req.resume();
     req.on("end", () => {
       res.setHeader("Content-Type", "application/json");
-      res.end(JSON.stringify({ choices: [{ message: { content: "Mock briefing." } }], usage: { prompt_tokens: 1000, completion_tokens: 100 } }));
+      res.end(JSON.stringify({ choices: [{ message: { content: "Mock briefing for the sales team." } }], usage: { prompt_tokens: 1000, completion_tokens: 100 } }));
     });
   });
   await new Promise((r) => mock.listen(0, "127.0.0.1", r));
@@ -143,7 +143,7 @@ module.exports = async function platform(origin, token, db, app) {
   process.env.APP_SECRET ||= require("node:crypto").randomBytes(32).toString("hex");
   try {
     const secret = "sk-test-" + "z".repeat(24);
-    const cfg = { kind: "openai-compatible", model: "mock-1", enabled: true, api_key: secret, input_usd_per_mtok: 1, output_usd_per_mtok: 2,
+    const cfg = { kind: "openai-compatible", model: "mock-1", enabled: true, approved: true, api_key: secret, input_usd_per_mtok: 1, output_usd_per_mtok: 2,
       daily_budget_usd: 0, monthly_budget_usd: 0, daily_request_limit: 2, max_output_tokens: 100 };
     for (const bad of ["https://10.0.0.5/v1", "https://localhost/v1", "http://api.example.com/v1", "https://user:pw@api.example.com/v1"])
       await call("PUT", "ai/providers/mock", { ...cfg, base_url: bad }, 400);
@@ -154,22 +154,28 @@ module.exports = async function platform(origin, token, db, app) {
     const stored = (await db.query("SELECT key_ciphertext FROM ai_providers WHERE id='mock'")).rows[0].key_ciphertext;
     assert.ok(stored.startsWith("v1.") && !stored.includes(secret));
     await patch("settings", { key: "ai.enabled", value: true });
+    // Zero-cost mode is on by default and blocks this priced provider; switched off to exercise budgets.
+    const zero = await post("crm/leads/" + lead.id + "/intelligence");
+    assert.match(zero.ai.note, /zero-cost mode/);
+    await patch("settings", { key: "ai.zero_cost_mode", value: false });
     const blocked = await post("crm/leads/" + lead.id + "/intelligence");
     assert.match(blocked.ai.note, /budget/);
     assert.equal(calls, 0, "budget is checked before any request");
     await call("PUT", "ai/providers/mock", { ...cfg, base_url, api_key: undefined, daily_budget_usd: 1, monthly_budget_usd: 5 });
     const used = await post("ai/district/Surkhet/summary");
     assert.equal(used.ai.used, true);
-    assert.equal(used.ai.text, "Mock briefing.");
+    assert.equal(used.ai.text, "Mock briefing for the sales team.");
+    assert.equal(used.ai.cost_basis, "calculated");
     assert.equal(used.ai.cost_usd, 0.0012);
     await post("crm/leads/" + lead.id + "/intelligence");
     const limited = await post("crm/leads/" + lead.id + "/intelligence");
     assert.match(limited.ai.note, /request limit/);
     assert.equal(calls, 2);
     const usage = await get("ai/usage");
-    assert.deepEqual(usage.recent.map((u) => u.status).sort(), ["blocked", "blocked", "ok", "ok"]);
+    assert.deepEqual(usage.recent.map((u) => u.status).sort(), ["blocked", "blocked", "blocked", "ok", "ok"]);
     await call("DELETE", "ai/providers/mock/key");
     await patch("settings", { key: "ai.enabled", value: false });
+    await patch("settings", { key: "ai.zero_cost_mode", value: true });
   } finally {
     mock.close();
     delete process.env.AI_ALLOW_INSECURE_LOCAL;

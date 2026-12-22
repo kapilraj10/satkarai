@@ -145,6 +145,63 @@ The Surkhet dataset was not modified; it was only loaded into disposable test da
 - **DNS check:** only validated in tests, never run against a live DNS server.
 - **Collector location:** it runs on the monitored host, so a total host outage appears only as a gap and an "offline" collector, not as an alert.
 
+## M10 · AI provider reliability (2026-12-22) ☑
+
+The existing architecture was kept: `api/ai.ts`, the `ai_providers`, `ai_usage` and `ai_outputs` tables, the AES-256-GCM keys under `APP_SECRET`, the SSRF guard, and the deterministic score, summary and opportunity. Encrypted keys are unchanged, and providers already enabled stay approved (`db/006_ai_reliability.sql`).
+
+**What was built**
+- **Priority and fallback:** priority, approval, the fallback chain over approved and enabled Anthropic, OpenAI-compatible and Gemini providers, and the local rule-based fallback (`narrate()` now takes structured facts).
+- **Atomic budgets:** a `SELECT … FOR UPDATE` on the provider row, then a `reserved` usage row holding the worst-case cost, then settlement with the actual cost. Stale reservations are closed and charged as an estimate.
+- **Limits:** daily and monthly USD, requests per day, and optional daily and monthly token limits.
+- **Zero-cost mode:** setting `ai.zero_cost_mode`, default **on**. Only providers that are confirmed no-charge with zero prices may run.
+- **Request handling:**
+  - Per-provider timeout and retries (0–2, on 5xx and network errors only).
+  - 429 sets a Rate Limited state from `Retry-After`.
+  - Circuit breaker: 3 failures open it, with a 60 s pause doubling up to 15 min.
+- **Answer validation:** rejects empty, too short or too long answers, refusals and safety blocks, missing text, and invented contact details or links.
+- **Minimization:** per-purpose allow-lists; notes are never sent; names only when `ai.share_business_names` is on; emails, phones and links in values are scrubbed; a prompt-length cap; the fields sent are recorded.
+- **Statuses:** Not Configured, Ready, Rate Limited, Budget Exhausted, Unavailable, Disabled, each with a reason. An undecryptable key, for example after an `APP_SECRET` change, shows as Not Configured.
+- **Cost basis:** each usage row records `provider-reported`, `calculated`, `estimated` or `none`, and the usage API sums them separately.
+- **Endpoints** (admin only, audited):
+  - `PATCH ai/providers/:id` (enable, approve, priority)
+  - `POST ai/providers/order`
+  - `POST ai/providers/:id/test` (`auth`: model lookup with no tokens; `generate`: synthetic prompt through budgets and zero-cost mode)
+  - `POST ai/providers/:id/reset`
+  - `GET ai/usage`, now with daily and monthly groups, latency, attempts and fields sent
+- **Dashboard:** global switches; provider table with order controls, status badges (icon and text), approve and enable switches, today and month spend and tokens, a last-24 h column (ok, errors, invalid, rate limited, timeouts, p50/p95), last test, and test, reset, edit and delete-key actions; usage tabs (daily, monthly, recent).
+
+**Evidence.** Every test used loopback mocks and synthetic records. No external AI request was made and nothing was billable.
+- **`tests/ai.js` (new)**, which has mock servers that speak the Anthropic, OpenAI-compatible and Gemini APIs. It covers:
+  - Approval is required to enable a provider.
+  - Zero-cost mode blocks priced providers, so 0 mock calls were made and the local text came back. A no-charge provider at zero prices runs.
+  - Fallback order Anthropic → OpenAI → Gemini: a 500 is retried exactly once, and a 429 is not retried and makes the provider Rate Limited and skipped.
+  - The breaker opens after 3 failures, sends no request while open, and closes on a success.
+  - A timeout (2 s) is not retried and is charged as an estimate.
+  - Empty answers, invented phone numbers, Gemini safety blocks, Anthropic refusals and missing text all fall through. The tokens of invalid answers are still counted.
+  - A provider-reported cost is kept apart from a calculated one.
+  - Minimization: the notes' phone number and email, "Owner Ram" and the business name were absent from the mock request body; the name was sent only after opt-in.
+  - **10 concurrent requests against a budget for exactly 3 worst-case requests: 3 reached the provider, 7 were blocked, spend was 0.30 of 0.35 USD, and none were left in flight.**
+  - The token limit blocks; an abandoned reservation is closed as an estimate.
+  - The connection test made no usage rows. Through the SDK it ran 1 Anthropic model lookup; a 401 gave a safe message with no key echoed.
+  - The generation test is blocked by zero-cost mode and works when that mode is off.
+  - Ordering, and withdrawing approval disables the provider.
+  - Keys appear in no API response or usage error.
+  - A changed `APP_SECRET` makes the provider Not Configured.
+- **`tests/platform.js`:** the existing budget-0 and request-limit assertions were updated for the zero-cost default.
+- **`tests/local.sh`:** rc=0, Node 5/5, geo 3/3, worker 7/7, migrations applied twice.
+- **`tests/browser.sh` (Docker):** rc=0. Migration 006 applied in the container stack; api 50 MiB of 768; backup and restore passed.
+- **`npm run build`:** OK.
+- **`tests/dashboard.sh`:** rc=0. The zero-cost switch is on by default; a keyless provider shows "Not Configured · No API key stored" with Test and Enable disabled; usage tabs. The screenshot was reviewed.
+
+**Limitations**
+- **No live provider check.** No real Anthropic, OpenAI-compatible or Gemini endpoint was called, so response shapes are tested only against mocks written from the public API formats. Run **Test connection** (not billed) after deployment, then one **Test generation** with a small budget.
+- **Costs are not invoices.** "Calculated" uses your configured prices, and only OpenAI-compatible responses that include `usage.cost` give a provider-reported cost. Anthropic and Gemini costs are calculated. Keep prices current.
+- **Worst-case reservation is conservative:** about 3 characters per token plus the full output limit. A budget can show as exhausted slightly before real spend reaches it.
+- **Time zone:** day and month boundaries use the database time zone (UTC in the Compose stack).
+- **No provider quota API:** quota is inferred from 429 answers and the configured limits; a provider's remaining quota is not queried.
+- **No streaming:** narratives are short (≤ 4,000 output tokens) and requests are not streamed.
+- **Breaker scope:** breaker state is per provider and shared by API instances through the database. It is not per model or per purpose.
+
 ## Bugs found and fixed during this phase
 
 - **Worker recovery notification:** `recover()` unpacked dict rows as tuples, so the notification read "Research for district recovered" instead of naming the district. Fixed in `geo/worker.py`, with a test assertion.
@@ -157,5 +214,5 @@ The Surkhet dataset was not modified; it was only loaded into disposable test da
 - **Unsupported districts:** 6 (Nawalparasi East, Rukum East, Rukum West, Banke, Pyuthan, Rupandehi), because 21 municipality boundaries are missing from OSM. They are not fabricated.
 - **Names to review:** 24 municipality names need admin review in Geographic Coverage before their districts can run.
 - **Email:** the SMTP transport is not built. Report email is recorded as `disabled` or `not-implemented`. Outreach email and SMS are out of scope.
-- **AI providers:** tested only against a loopback mock. No paid request was made, so the first real call should use a small budget.
+- **AI providers:** tested only against loopback mocks of the three APIs (M10). No paid request was made. After deployment, run the non-billable **Test connection**, then one **Test generation** with a small budget before turning zero-cost mode off (DEPLOYMENT.md §6b).
 - **Real-provider check after deployment:** the Anthropic path uses the official SDK (`claude-opus-5-5` by default, effort `low`, server-side refusal fallback where supported), but has not been tested against the live API.

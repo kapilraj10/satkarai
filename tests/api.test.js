@@ -62,6 +62,7 @@ test("hotel discovery through the web proxy", async (t) => {
       );
       await require("./platform")(origin, token, db, app);
       await require("./monitoring")(origin, token, db);
+      await require("./ai")(origin, token, db);
       break;
     }
     await request("audit", undefined, 403);

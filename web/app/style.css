@@ -281,3 +281,4 @@ input.narrow { width: 90px; }
 @media print { .chart figcaption button { display: none; } }
 td button { white-space: nowrap; }
 .wide-table table { min-width: 720px; }
+.switches { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 4px 0 10px; }

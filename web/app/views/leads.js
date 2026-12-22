@@ -56,7 +56,7 @@ function Detail({ ctx, id }) {
               {intel && (
                 <div className="banner">
                   <p>{intel.summary}</p>
-                  {intel.ai.used ? <p><b>AI ({intel.ai.model}):</b> {intel.ai.text}</p> : <p className="sub">{intel.ai.note}</p>}
+                  {intel.ai.used ? <p><b>AI ({intel.ai.provider} · {intel.ai.model}):</b> {intel.ai.text}</p> : <p className="sub">{intel.ai.note}</p>}
                 </div>
               )}
             </Card>

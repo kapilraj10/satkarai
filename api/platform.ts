@@ -13,7 +13,7 @@ import { hash } from "./security";
 import { csv } from "./csv";
 import { system } from "./monitor";
 import { build, coverageSql, REPORT_KINDS, ReportKind } from "./reports";
-import { AI_DEFAULTS, AI_KINDS, allowance, encrypt, leadSummary, narrate, Provider, safeBaseUrl, score } from "./ai";
+import { AI_DEFAULTS, AI_KINDS, AI_STATUSES, checkConnection, classify, encrypt, leadSummary, narrate, Provider, safeBaseUrl, score, status, totals } from "./ai";
 import { categories as CATEGORIES } from "./providers";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -48,6 +48,8 @@ const SETTINGS: Record<string, z.ZodTypeAny> = {
     subject_prefix: z.string().max(60),
   }).strict(),
   "ai.enabled": z.boolean(),
+  "ai.zero_cost_mode": z.boolean(),
+  "ai.share_business_names": z.boolean(),
   "monitor.interval_seconds": z.number().int().min(10).max(300),
   "monitor.raw_retention_hours": z.number().int().min(2).max(168),
   "monitor.rollup_retention_days": z.number().int().min(1).max(90),
@@ -384,8 +386,12 @@ export class Platform {
     const [lead] = await this.rows(leadSelect + " WHERE l.id=$1", [parse(uuid, id)]);
     if (!lead) throw new BadRequestException("Unknown lead");
     const s = score(lead), summary = leadSummary(lead);
-    const ai = await narrate(this.db, user.id, "lead-summary", lead.id,
-      `Facts about a business (from public map data; may be incomplete):\n${JSON.stringify({ name: lead.name, category: lead.category, municipality: lead.city, district: lead.district, province: lead.province, address: lead.address, stage: lead.stage, review: lead.review_status, notes: lead.notes.slice(0, 1000) })}\n\nWrite 3 short sentences: what this business likely is, why a hotel-management-software seller might contact it, and what to verify first. Do not invent facts.`);
+    const ai = await narrate(this.db, user.id, "lead-summary", lead.id, {
+      facts: { name: lead.name, category: lead.category, municipality: lead.city, district: lead.district, province: lead.province, stage: lead.stage,
+        review: lead.review_status, sources: lead.source_count, verification: lead.verification, has_street_address: !!lead.address && !/^Map pin /.test(lead.address) },
+      instruction: "Write 3 short sentences about this business from public map data (may be incomplete): what it likely is, why a hotel-management-software seller might contact it, and what to verify first. Do not invent facts, names, contact details or numbers.",
+      local: summary,
+    });
     const content = { score: s, summary, ai };
     await this.store.mutate(user.id, "ai.lead", async (c) => (await c.query(
       `INSERT INTO ai_outputs(target_type,target,kind,method,provider,model,content,created_by) VALUES('lead',$1,'summary',$2,$3,$4,$5,$6) RETURNING id`,
@@ -427,8 +433,12 @@ export class Platform {
     const user = await this.auth(req, "write");
     const facts = await this.districtFacts(parse(text(80), d));
     if (!facts.processed) return facts;
-    const ai = await narrate(this.db, user.id, "research-summary", facts.district,
-      `District research facts (OpenStreetMap-derived, unverified):\n${JSON.stringify((facts as any).opportunity)}\n\nWrite a 4-sentence briefing for a hotel software sales team. Use only these facts and keep their caveats.`);
+    const o = (facts as any).opportunity;
+    const ai = await narrate(this.db, user.id, "research-summary", facts.district, {
+      facts: { district: facts.district, ...o },
+      instruction: "Write a 4-sentence briefing for a hotel software sales team from these OpenStreetMap-derived, unverified district facts. Use only these facts and keep their caveats.",
+      local: o.notes.join(" "),
+    });
     const content = { opportunity: (facts as any).opportunity, ai };
     await this.store.mutate(user.id, "ai.district", async (c) => (await c.query(
       `INSERT INTO ai_outputs(target_type,target,kind,method,provider,model,content,created_by) VALUES('district',$1,'research-summary',$2,$3,$4,$5,$6) RETURNING id`,
@@ -437,13 +447,24 @@ export class Platform {
   }
   @Get("ai/providers") async aiProviders(@Req() req: Request) {
     await this.auth(req, "admin");
-    const rows: Provider[] = await this.rows("SELECT * FROM ai_providers ORDER BY id");
+    const zeroCost = (await this.setting("ai.zero_cost_mode")) !== false;
+    const rows: Provider[] = await this.rows("SELECT * FROM ai_providers ORDER BY priority,id");
+    const stats = Object.fromEntries((await this.rows(`SELECT provider,count(*) FILTER (WHERE status<>'blocked')::int AS requests,
+        count(*) FILTER (WHERE status='ok')::int AS ok,count(*) FILTER (WHERE status='error')::int AS errors,
+        count(*) FILTER (WHERE status='invalid')::int AS invalid,count(*) FILTER (WHERE status='blocked')::int AS blocked,
+        count(*) FILTER (WHERE error_kind='rate-limited')::int AS rate_limited,count(*) FILTER (WHERE error_kind='timeout')::int AS timeouts,
+        percentile_cont(0.5) WITHIN GROUP (ORDER BY latency_ms) FILTER (WHERE status='ok')::int AS p50_ms,
+        percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms) FILTER (WHERE status='ok')::int AS p95_ms
+      FROM ai_usage WHERE created_at>now()-interval '24 hours' AND purpose<>'connection-test' GROUP BY provider`)).map((r) => [r.provider, r]));
     const out = [];
     for (const p of rows) {
       const { key_ciphertext, ...rest } = p;
-      out.push({ ...rest, has_key: !!key_ciphertext, allowance: await allowance(this.db, p) });
+      const t = await totals(this.db, p.id);
+      out.push({ ...rest, has_key: !!key_ciphertext, ...status(p, t, zeroCost), totals: t, last_24h: stats[p.id] ?? null });
     }
-    return { providers: out, kinds: AI_KINDS, defaults: AI_DEFAULTS, ai_enabled: (await this.setting("ai.enabled")) === true, secret_configured: (process.env.APP_SECRET ?? "").length >= 32 };
+    return { providers: out, kinds: AI_KINDS, defaults: AI_DEFAULTS, statuses: AI_STATUSES, ai_enabled: (await this.setting("ai.enabled")) === true,
+      zero_cost_mode: zeroCost, share_business_names: (await this.setting("ai.share_business_names")) === true,
+      secret_configured: (process.env.APP_SECRET ?? "").length >= 32 };
   }
   @Put("ai/providers/:id") async saveProvider(@Req() req: Request, @Param("id") id: string, @Body() body: unknown) {
     const user = await this.auth(req, "admin");
@@ -453,23 +474,108 @@ export class Platform {
       input_usd_per_mtok: z.number().min(0).max(10000), output_usd_per_mtok: z.number().min(0).max(10000),
       daily_budget_usd: z.number().min(0).max(100000), monthly_budget_usd: z.number().min(0).max(1000000),
       daily_request_limit: z.number().int().min(0).max(100000), max_output_tokens: z.number().int().min(16).max(4000),
+      approved: z.boolean().optional(), no_charge: z.boolean().optional(), priority: z.number().int().min(1).max(1000).optional(),
+      timeout_ms: z.number().int().min(2000).max(120000).optional(), max_retries: z.number().int().min(0).max(2).optional(),
+      max_input_chars: z.number().int().min(500).max(20000).optional(),
+      daily_token_limit: z.number().int().min(0).max(1e9).nullable().optional(), monthly_token_limit: z.number().int().min(0).max(1e10).nullable().optional(),
     }).strict(), body);
+    const pid = parse(z.string().regex(/^[a-z0-9-]{1,40}$/), id);
     let base: string;
     try { base = safeBaseUrl(p.base_url); } catch (e: any) { throw new BadRequestException(e.message); }
     let cipher: string | null = null;
     if (p.api_key) {
       try { cipher = encrypt(p.api_key); } catch (e: any) { throw new BadRequestException(e.message); }
     }
+    const [existing] = await this.rows("SELECT approved FROM ai_providers WHERE id=$1", [pid]);
+    const approved = p.approved ?? existing?.approved ?? false;
+    if (p.enabled && !approved) throw new BadRequestException("Approve the provider (terms, billing and data processing reviewed) before enabling it");
     const saved = await this.store.mutate(user.id, "ai.provider.save", async (c) => (await c.query(
       `INSERT INTO ai_providers(id,kind,base_url,model,key_ciphertext,enabled,input_usd_per_mtok,output_usd_per_mtok,daily_budget_usd,
-         monthly_budget_usd,daily_request_limit,max_output_tokens,updated_by)
-       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+         monthly_budget_usd,daily_request_limit,max_output_tokens,updated_by,approved,approved_by,approved_at,no_charge,priority,timeout_ms,max_retries,max_input_chars,
+         daily_token_limit,monthly_token_limit)
+       VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,CASE WHEN $14 THEN $13::uuid END,CASE WHEN $14 THEN now() END,coalesce($15,false),coalesce($16,100),
+         coalesce($17,30000),coalesce($18,1),coalesce($19,4000),$20,$21)
        ON CONFLICT(id) DO UPDATE SET kind=$2,base_url=$3,model=$4,key_ciphertext=coalesce($5,ai_providers.key_ciphertext),enabled=$6,
          input_usd_per_mtok=$7,output_usd_per_mtok=$8,daily_budget_usd=$9,monthly_budget_usd=$10,daily_request_limit=$11,
-         max_output_tokens=$12,updated_by=$13,updated_at=now() RETURNING id,kind,base_url,model,enabled,(key_ciphertext IS NOT NULL) AS has_key`,
-      [parse(z.string().regex(/^[a-z0-9-]{1,40}$/), id), p.kind, base, p.model, cipher, p.enabled, p.input_usd_per_mtok, p.output_usd_per_mtok,
-        p.daily_budget_usd, p.monthly_budget_usd, p.daily_request_limit, p.max_output_tokens, user.id])).rows[0]);
+         max_output_tokens=$12,updated_by=$13,updated_at=now(),
+         approved=$14,approved_by=CASE WHEN $14 AND NOT ai_providers.approved THEN $13::uuid WHEN $14 THEN ai_providers.approved_by END,
+         approved_at=CASE WHEN $14 AND NOT ai_providers.approved THEN now() WHEN $14 THEN ai_providers.approved_at END,
+         no_charge=coalesce($15,ai_providers.no_charge),priority=coalesce($16,ai_providers.priority),timeout_ms=coalesce($17,ai_providers.timeout_ms),
+         max_retries=coalesce($18,ai_providers.max_retries),max_input_chars=coalesce($19,ai_providers.max_input_chars),
+         daily_token_limit=CASE WHEN $22 THEN $20::int ELSE ai_providers.daily_token_limit END,
+         monthly_token_limit=CASE WHEN $23 THEN $21::int ELSE ai_providers.monthly_token_limit END,
+         -- A changed key, URL or model starts with a clean circuit.
+         consecutive_failures=CASE WHEN $5 IS NOT NULL OR ai_providers.base_url<>$3 OR ai_providers.model<>$4 THEN 0 ELSE ai_providers.consecutive_failures END,
+         breaker_open_until=CASE WHEN $5 IS NOT NULL OR ai_providers.base_url<>$3 OR ai_providers.model<>$4 THEN NULL ELSE ai_providers.breaker_open_until END
+       RETURNING id,kind,base_url,model,enabled,approved,priority,(key_ciphertext IS NOT NULL) AS has_key`,
+      [pid, p.kind, base, p.model, cipher, p.enabled, p.input_usd_per_mtok, p.output_usd_per_mtok, p.daily_budget_usd, p.monthly_budget_usd,
+        p.daily_request_limit, p.max_output_tokens, user.id, approved, p.no_charge ?? null, p.priority ?? null, p.timeout_ms ?? null, p.max_retries ?? null,
+        p.max_input_chars ?? null, p.daily_token_limit ?? null, p.monthly_token_limit ?? null,
+        p.daily_token_limit !== undefined, p.monthly_token_limit !== undefined])).rows[0]);
     return saved;
+  }
+  // Quick management from the provider list: enable/disable, approval and priority.
+  @Patch("ai/providers/:id") async manageProvider(@Req() req: Request, @Param("id") id: string, @Body() body: unknown) {
+    const user = await this.auth(req, "admin");
+    const v = parse(z.object({ enabled: z.boolean().optional(), approved: z.boolean().optional(), priority: z.number().int().min(1).max(1000).optional() }).strict(), body);
+    const [p] = await this.rows("SELECT approved FROM ai_providers WHERE id=$1", [id]);
+    if (!p) throw new BadRequestException("Unknown provider");
+    const approved = v.approved ?? p.approved;
+    if (v.enabled && !approved) throw new BadRequestException("Approve the provider before enabling it");
+    return this.store.mutate(user.id, "ai.provider.manage", async (c) => (await c.query(
+      `UPDATE ai_providers SET enabled=CASE WHEN NOT $3 THEN false ELSE coalesce($2,enabled) END,approved=$3,
+         approved_by=CASE WHEN $3 AND NOT approved THEN $5::uuid WHEN $3 THEN approved_by END,approved_at=CASE WHEN $3 AND NOT approved THEN now() WHEN $3 THEN approved_at END,
+         priority=coalesce($4,priority),updated_at=now(),updated_by=$5
+       WHERE id=$1 RETURNING id,enabled,approved,priority`, [id, v.enabled ?? null, approved, v.priority ?? null, user.id])).rows[0]);
+  }
+  // Sets priorities from an ordered list (first = tried first).
+  @Post("ai/providers/order") async orderProviders(@Req() req: Request, @Body() body: unknown) {
+    const user = await this.auth(req, "admin");
+    const { ids } = parse(z.object({ ids: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).min(1).max(50) }).strict(), body);
+    if (new Set(ids).size !== ids.length) throw new BadRequestException("Duplicate provider");
+    return this.store.mutate(user.id, "ai.provider.order", async (c) => {
+      const r = await c.query("UPDATE ai_providers p SET priority=o.n*10,updated_at=now(),updated_by=$2 FROM unnest($1::text[]) WITH ORDINALITY o(id,n) WHERE p.id=o.id RETURNING p.id", [ids, user.id]);
+      return r.rowCount === ids.length ? { id: ids.join(","), order: ids } : null;
+    });
+  }
+  // Connection test with synthetic data. "auth" only looks up the model (no tokens, not billable);
+  // "generate" sends a fixed synthetic prompt through the normal budget reservation and zero-cost rules.
+  @Post("ai/providers/:id/test") async testProvider(@Req() req: Request, @Param("id") id: string, @Body() body: unknown) {
+    const user = await this.auth(req, "admin");
+    const { mode } = parse(z.object({ mode: z.enum(["auth", "generate"]).default("auth") }).strict(), body ?? {});
+    const [p]: Provider[] = await this.rows("SELECT * FROM ai_providers WHERE id=$1", [id]);
+    if (!p) throw new BadRequestException("Unknown provider");
+    if (!p.key_ciphertext) throw new BadRequestException("Store an API key first");
+    const t0 = performance.now();
+    let result: { ok: boolean; message: string; billable: boolean; latency_ms: number; cost_usd?: number; cost_basis?: string; text?: string };
+    if (mode === "auth") {
+      try {
+        await checkConnection(p);
+        result = { ok: true, message: `Key accepted and model ${p.model} found`, billable: false, latency_ms: Math.round(performance.now() - t0) };
+      } catch (e: any) {
+        const f = classify(e);
+        result = { ok: false, message: f.kind === "invalid-response" ? e.message : f.message, billable: false, latency_ms: Math.round(performance.now() - t0) };
+      }
+    } else {
+      if (!p.approved) throw new BadRequestException("Approve the provider before a generation test (it may be billed)");
+      const r = await narrate(this.db, user.id, "connection-test", "synthetic", {
+        only: p.id, maxOutput: 64, local: "",
+        facts: { name: "Example Test Lodge", category: "Lodge", district: "Synthetic District", note: "Synthetic record for a connection test; not a real business." },
+        instruction: "Reply with one short sentence confirming you can summarise this synthetic test record.",
+      });
+      result = r.used
+        ? { ok: true, message: "Generation succeeded", billable: true, latency_ms: Math.round(performance.now() - t0), cost_usd: r.cost_usd, cost_basis: r.cost_basis, text: r.text }
+        : { ok: false, message: r.attempts.map((a) => a.reason ?? a.outcome).join("; ") || r.note, billable: true, latency_ms: Math.round(performance.now() - t0) };
+    }
+    await this.store.mutate(user.id, "ai.provider.test." + mode, async (c) => (await c.query(
+      "UPDATE ai_providers SET last_test_at=now(),last_test_ok=$2,last_test_message=$3 WHERE id=$1 RETURNING id", [id, result.ok, (mode + ": " + result.message).slice(0, 300)])).rows[0]);
+    return { mode, ...result };
+  }
+  // Closes the circuit and clears rate limiting, e.g. after fixing a key or quota.
+  @Post("ai/providers/:id/reset") async resetProvider(@Req() req: Request, @Param("id") id: string) {
+    const user = await this.auth(req, "admin");
+    return this.store.mutate(user.id, "ai.provider.reset", async (c) => (await c.query(
+      "UPDATE ai_providers SET consecutive_failures=0,breaker_open_until=NULL,rate_limited_until=NULL WHERE id=$1 RETURNING id", [id])).rows[0]);
   }
   @Delete("ai/providers/:id/key") async deleteKey(@Req() req: Request, @Param("id") id: string) {
     const user = await this.auth(req, "admin");
@@ -478,12 +584,21 @@ export class Platform {
   }
   @Get("ai/usage") async aiUsage(@Req() req: Request) {
     await this.auth(req, "admin");
-    const daily = await this.rows(`SELECT created_at::date AS day,provider,count(*)::int AS requests,
+    const group = (trunc: string, since: string) => this.rows(`SELECT date_trunc('${trunc}',created_at)::date AS period,provider,
+        count(*) FILTER (WHERE status<>'blocked')::int AS requests,count(*) FILTER (WHERE status='ok')::int AS ok,
         count(*) FILTER (WHERE status='blocked')::int AS blocked,count(*) FILTER (WHERE status='error')::int AS errors,
-        sum(input_tokens)::int AS input_tokens,sum(output_tokens)::int AS output_tokens,sum(cost_usd)::float AS cost_usd
-      FROM ai_usage WHERE created_at>=now()-interval '31 days' GROUP BY 1,2 ORDER BY 1 DESC,2`);
-    const recent = await this.rows("SELECT id,provider,model,purpose,status,error,input_tokens,output_tokens,cost_usd,created_at FROM ai_usage ORDER BY id DESC LIMIT 50");
-    return { daily, recent };
+        count(*) FILTER (WHERE status='invalid')::int AS invalid,
+        sum(input_tokens)::int AS input_tokens,sum(output_tokens)::int AS output_tokens,
+        coalesce(sum(cost_usd) FILTER (WHERE cost_basis='provider-reported'),0)::float AS cost_reported_usd,
+        coalesce(sum(cost_usd) FILTER (WHERE cost_basis='calculated'),0)::float AS cost_calculated_usd,
+        coalesce(sum(cost_usd) FILTER (WHERE cost_basis='estimated'),0)::float AS cost_estimated_usd,
+        coalesce(sum(reserved_usd) FILTER (WHERE status='reserved'),0)::float AS reserved_usd,
+        coalesce(sum(CASE WHEN status='reserved' THEN reserved_usd ELSE cost_usd END),0)::float AS cost_usd
+      FROM ai_usage WHERE created_at>=${since} GROUP BY 1,2 ORDER BY 1 DESC,2`);
+    const [daily, monthly] = await Promise.all([group("day", "now()-interval '31 days'"), group("month", "date_trunc('month',now())-interval '11 months'")]);
+    const recent = await this.rows(`SELECT id,request_id,provider,model,purpose,status,error,error_kind,input_tokens,output_tokens,cost_usd,cost_basis,
+      reserved_usd,latency_ms,attempts,fields,created_at FROM ai_usage ORDER BY id DESC LIMIT 50`);
+    return { daily, monthly, recent };
   }
 
   // ---------- Data sources ----------

@@ -119,6 +119,18 @@ const PAGES = [
     await page.getByLabel("Processed district").selectOption("Manang");
     await page.getByText("Lodging businesses mapped").waitFor();
     await page.getByText(/No AI provider configured/).waitFor();
+    // Provider management: zero-cost mode on by default; a provider without a key is Not Configured.
+    assert.equal(await page.getByRole("switch", { name: "Zero-cost mode" }).isChecked(), true);
+    await page.locator("summary", { hasText: "Add provider" }).click();
+    await page.getByLabel("Identifier").fill("anthropic-main");
+    await page.getByRole("button", { name: "Add provider" }).click();
+    await page.getByText("– Not Configured").waitFor();
+    await page.getByText("No API key stored").waitFor();
+    assert.equal(await page.getByRole("button", { name: "Test connection" }).isDisabled(), true);
+    assert.equal(await page.getByRole("switch", { name: "Enable anthropic-main" }).isDisabled(), true, "enabling needs approval");
+    await page.getByRole("button", { name: "Monthly (12 months)" }).click();
+    await page.getByText(/Calculated costs multiply/).waitFor();
+    await page.screenshot({ path: process.env.E2E_SCREENSHOT_DIR ? process.env.E2E_SCREENSHOT_DIR + "/ai-providers.png" : "/dev/null", fullPage: true }).catch(() => {});
 
     // Reports: generate, view, CSV download.
     await nav(page, "Reports and Analytics");

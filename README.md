@@ -82,6 +82,24 @@ UPDATE discovery_providers SET enabled=true WHERE id='<id>';
 
 Disable by setting enabled=false. Re-review changed terms and exports, rotate approval and start a fresh search. Existing stored records require separate retention handling. The digest pins content or configuration, it does not verify licenses.
 
+## AI providers (optional)
+
+Everything in AI Intelligence works without an API key. Approved Anthropic, OpenAI-compatible and Gemini providers
+can add short narratives. They are tried in priority order with automatic fallback, and the local rule-based text
+is used when none succeeds.
+
+Protections:
+- Atomic per-provider budget reservation, so concurrent requests cannot overspend.
+- Daily and monthly USD, request and token limits.
+- Zero-cost mode, on by default.
+- Timeouts, bounded retries and circuit breakers.
+- Validation of answers.
+- Allow-listed, scrubbed prompt data.
+
+The dashboard shows each provider's status (Not Configured, Ready, Rate Limited, Budget Exhausted, Unavailable,
+Disabled). It also provides a non-billable connection test, and usage by day and month with actual, calculated and
+estimated costs kept apart. See DEPLOYMENT.md §6b before enabling a provider.
+
 ## Manual listings under Lead Management → Campaign drafts & consent
 
 1. Open **Import listings** and enter Pokhara. Paste up to 50 rows without headers from a spreadsheet. Each row contains hotel name, street address and the hotel's public HTTPS listing URL separated by tabs. These synthetic rows exercise deduplication.
@@ -108,7 +126,7 @@ bash tests/local.sh
 docker compose --env-file .env.example config -q
 ```
 
-The harness also runs the monitoring test (`tests/monitoring.js`: real host metrics from the machine running it, alert thresholds and lifecycle, history and retention). It also runs the platform API test (`tests/platform.js`) and the research worker tests (`tests/worker_test.py`, synthetic fixture only).
+The harness also runs the monitoring test (`tests/monitoring.js`: real host metrics from the machine running it, alert thresholds and lifecycle, history and retention). It also runs the AI provider reliability test (`tests/ai.js`: loopback mocks of all three provider APIs, no network and nothing billable), the platform API test (`tests/platform.js`) and the research worker tests (`tests/worker_test.py`, synthetic fixture only).
 
 To check the dashboard end to end, run `GEO_PYTHON=... PLAYWRIGHT_DIR=... bash tests/dashboard.sh`. It needs Chrome and free ports 3001, 33124, 55440 and 56390. It drives all 15 pages and the research → directory → CRM → report flow against the synthetic Manang fixture.
 

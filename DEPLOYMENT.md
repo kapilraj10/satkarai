@@ -151,8 +151,7 @@ docker stats --no-stream                           # memory per container
 
 - Email: internal report delivery is switched off by default. Even when switched on, the SMTP transport is
   not built yet, so reports are only stored. Outreach email and SMS do not exist in this release.
-- AI: off by default. Add a provider in AI Intelligence, set a daily and monthly budget (0 blocks all
-  requests), then turn AI on in Settings. Keys are stored encrypted under `APP_SECRET`.
+- AI: off by default, and zero-cost mode is on. See §6b before enabling a provider.
 - Public Overpass requests are disabled (`OSM_LIVE=false`).
 
 ## 6a. VPS monitoring
@@ -214,6 +213,94 @@ path, set `BACKUP_DIR`.
 docker compose logs --tail=50 monitor docker-metrics   # collector and Docker metrics service
 docker compose exec -T db psql -U satkar -d satkar -c "SELECT at, metrics->>'cpu_pct' cpu FROM monitor_samples ORDER BY at DESC LIMIT 5"
 ```
+
+## 6b. AI providers (optional)
+
+Lead scores, summaries and district briefings are computed locally and need no provider. A provider only adds
+a short narrative. The defaults make no external AI request:
+- `ai.enabled` is off.
+- Zero-cost mode is on.
+- No provider is approved.
+
+**How a request is handled**
+1. Providers that are **approved and enabled** are tried in priority order (lower number first). Reorder them
+   with ↑/↓ on the AI Intelligence page.
+2. A provider is skipped when its status is anything other than Ready:
+   - **Not Configured:** no key, no model, prices of 0 without the no-charge confirmation, or a key that the
+     current `APP_SECRET` cannot decrypt.
+   - **Disabled:** not approved, or switched off.
+   - **Rate Limited:** the provider returned HTTP 429. It is skipped until its `Retry-After`, or 60 s.
+   - **Unavailable:** the circuit breaker is open after 3 consecutive failures. The pause is 60 s, doubling
+     with each further failure up to 15 min. One success closes it, as does **Reset circuit**.
+   - **Budget Exhausted:** a daily or monthly USD budget, the request limit or a token limit is used up, or
+     zero-cost mode blocks the provider.
+3. Before each call, the **worst-case cost** is reserved in one PostgreSQL transaction, with the provider row
+   locked. The worst case is the prompt at about 3 characters per token plus the full output limit.
+   Concurrent requests therefore cannot exceed a budget together. After the call, the reservation is replaced
+   by the actual figure. A reservation older than 10 minutes, left by a crashed process, is closed and charged
+   at its reserved amount.
+4. Each request has a timeout (default 30 s). Server errors (5xx) and network errors are retried up to
+   `max_retries` times (0–2, default 1), with backoff. Timeouts, rate limits, authentication errors and
+   invalid answers are not retried; the next provider is tried instead.
+5. An answer is rejected, and the next provider tried, in these cases:
+   - It is empty or shorter than 20 characters.
+   - It is longer than 4,000 characters.
+   - It is a refusal or safety block.
+   - It contains an email address, phone number or link. The facts sent never contain these, so they would
+     be invented.
+6. If no provider succeeds, the local rule-based text is used, with a note listing each provider's reason.
+
+**Data sent to a provider (minimization)**
+- Only allow-listed fields are sent.
+  - Lead summaries: category, municipality, district, province, stage, review state, number of sources,
+    verification, and whether a street address exists.
+  - District briefings: aggregate counts and the caveat notes.
+- Free-text notes, contact details, exact addresses, user data and identifiers are never sent.
+- Business names are sent only when **Share business names** is on (default off). Homestay names can be
+  personal names.
+- Any email address, phone number or link inside a sent value is replaced with `[removed]`.
+- Prompts longer than the provider's maximum prompt characters are not sent.
+- The usage table records which field names were sent with each request.
+
+**Costs: estimated vs actual**
+Each usage row records a `cost_basis`:
+- `provider-reported`: the provider returned a cost with its response.
+- `calculated`: the provider's reported token counts × your configured prices.
+- `estimated`: the provider reported no usage, for example after a timeout. The reserved worst-case amount is
+  charged.
+- `none`: nothing was charged, for example a failed connection or an HTTP error.
+
+Dashboard totals add the bases together but show them in separate columns. Your provider's invoice is the
+authoritative record. Keep the configured prices in step with the provider's price list.
+
+**Configuring a provider for production**
+1. Confirm `APP_SECRET` is set (at least 32 characters) and backed up. Keys are encrypted with AES-256-GCM
+   under it. If it changes, stored keys stop decrypting: the provider shows *Not Configured* and the key must
+   be entered again. Never rotate it casually.
+2. In **AI Intelligence → Add provider**, enter the following:
+   - The type and model.
+   - The key. It is stored encrypted and never shown again; it is absent from API responses, logs and the
+     frontend.
+   - The prices from the provider's price list.
+   - Small budgets, for example a daily budget of 0.50 USD and a monthly budget of 5 USD.
+   - A request limit, and optionally token limits.
+3. Click **Test connection**. This only looks up the model, so it generates no tokens and is not billed: the
+   Anthropic SDK `models.retrieve`, `GET /models/{model}` for OpenAI-compatible endpoints, and
+   `GET /v1beta/models/{model}` for Gemini.
+4. Review the provider's terms, billing and data processing, then tick **Approved**, then **enable** it.
+   Enabling without approval is refused.
+5. Decide on zero-cost mode:
+   - Leave it **on** if every provider is confirmed no-charge (prices 0 and **Confirmed no-charge** ticked,
+     for example a free plan with billing disabled on the provider's side).
+   - Otherwise turn it **off**. Paid requests then run only within each provider's budgets.
+6. Optionally click **Test generation**. It sends one synthetic prompt about "Example Test Lodge" with a
+   64-token output limit, through the same budget and zero-cost checks. It may be billed.
+7. Turn on **AI narratives** (Settings or the AI page).
+8. Watch the **Last 24 h** column and the usage tables. The column shows ok, errors, invalid answers, rate
+   limits, timeouts, and p50/p95 latency.
+
+Disable a provider with its switch. Withdrawing approval also disables it, and **Delete key** removes the
+stored key. Every change is written to the audit log.
 
 ## 7. Environment variables
 
