@@ -1,0 +1,738 @@
+# province	district	district_relation	municipality	municipality_relation	osm_name_if_different	name_check
+# Candidate crosswalk. Relation tags (admin level, district name) were checked against the
+# Geofabrik Nepal snapshot 2026-12-20 (sha256 d06e9173…). Geometry (containment, full district
+# coverage) is only verified when a district is processed; failures leave the district unprocessed.
+# name_check: exact | similar (normalized spelling variant) | review (different name: an admin must
+# approve it in Geographic Coverage before the district can be processed).
+Sudurpashchim Pradesh	Achham	4586285	Bannigadhi	10483160	Bannigadhi Jayagadh	review
+Sudurpashchim Pradesh	Achham	4586285	Chaurpati	10483161		exact
+Sudurpashchim Pradesh	Achham	4586285	Dhakari	10483158		exact
+Sudurpashchim Pradesh	Achham	4586285	Kamalbazar	10482139		exact
+Sudurpashchim Pradesh	Achham	4586285	Mangalsen	10483159		exact
+Sudurpashchim Pradesh	Achham	4586285	Mellekh	10483163		exact
+Sudurpashchim Pradesh	Achham	4586285	Panchadewal Binayak	10483165		exact
+Sudurpashchim Pradesh	Achham	4586285	Ramaroshan	10483164		exact
+Sudurpashchim Pradesh	Achham	4586285	Sanphebagar	10483162		exact
+Sudurpashchim Pradesh	Achham	4586285	Turmakhad	10483157		exact
+Lumbini Pradesh	Arghakhanchi	4589557	Bhumekasthan	10507953	Bhumikasthan	similar
+Lumbini Pradesh	Arghakhanchi	4589557	Chhatradev	10507955		exact
+Lumbini Pradesh	Arghakhanchi	4589557	Malarani	10507958		exact
+Lumbini Pradesh	Arghakhanchi	4589557	Panini	10507954		exact
+Lumbini Pradesh	Arghakhanchi	4589557	Sandhikharka	10507956		exact
+Lumbini Pradesh	Arghakhanchi	4589557	Sitganga	10507957	Shitaganga	similar
+Gandaki Pradesh	Baglung	4588144	Badigad	12403926		exact
+Gandaki Pradesh	Baglung	4588144	Baglung	12403922		exact
+Gandaki Pradesh	Baglung	4588144	Bareng	12403920		exact
+Gandaki Pradesh	Baglung	4588144	Dhorpatan	12403928		exact
+Gandaki Pradesh	Baglung	4588144	Galkot	12403925		exact
+Gandaki Pradesh	Baglung	4588144	Jaimuni	12403921		exact
+Gandaki Pradesh	Baglung	4588144	Kanthekhola	12403923		exact
+Gandaki Pradesh	Baglung	4588144	Nisikhola	12403929		exact
+Gandaki Pradesh	Baglung	4588144	Taman Khola	12403927	Tamankhola	similar
+Gandaki Pradesh	Baglung	4588144	Tara Khola	12403924	Tarakhola	similar
+Sudurpashchim Pradesh	Baitadi	4586293	Dasharathchanda	10467164		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Dilasaini	10467158		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Dogadakedar	10467159		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Melauli	10467163		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Pancheshwar	10467165		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Patan	10467162		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Purchaudi	10467157		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Shivanath	10467166		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Sigas	10467161		exact
+Sudurpashchim Pradesh	Baitadi	4586293	Surnaya	10467160		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Bithadchir	10470780		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Bungal	10470787		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Chabispathivera	10470783		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Durgathali	10470782		exact
+Sudurpashchim Pradesh	Bajhang	4586291	JayaPrithivi	10470785	JayaPrithvi	similar
+Sudurpashchim Pradesh	Bajhang	4586291	Kedarseu	10470781		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Khaptadchhanna	10470784		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Masta	10470786		exact
+Sudurpashchim Pradesh	Bajhang	4586291	SaiPaal	10470790	Kanda	review
+Sudurpashchim Pradesh	Bajhang	4586291	Surma	10470788		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Talkot	10470789		exact
+Sudurpashchim Pradesh	Bajhang	4586291	Thalara	10470779		exact
+Sudurpashchim Pradesh	Bajura	4586292	Badimalika	12421493		exact
+Sudurpashchim Pradesh	Bajura	4586292	Budhiganga	12421494		exact
+Sudurpashchim Pradesh	Bajura	4586292	Budhinanda	12421490		exact
+Sudurpashchim Pradesh	Bajura	4586292	Gaumul	12421489		exact
+Sudurpashchim Pradesh	Bajura	4586292	Himali	12421488		exact
+Sudurpashchim Pradesh	Bajura	4586292	Jagannath	12421492	Pandav Gupha	review
+Sudurpashchim Pradesh	Bajura	4586292	Khaptad Chhededaha	12421496		exact
+Sudurpashchim Pradesh	Bajura	4586292	Swami Kartik Khaapar	12421491	Swami Kartik Khapar	similar
+Sudurpashchim Pradesh	Bajura	4586292	Tribeni	12421495		exact
+Lumbini Pradesh	Banke	4586364	Baijanath	10483951		exact
+Lumbini Pradesh	Banke	4586364	Janki	10483945		exact
+Lumbini Pradesh	Banke	4586364	Khajura	10483946		exact
+Lumbini Pradesh	Banke	4586364	Kohalpur	10483950		exact
+Lumbini Pradesh	Banke	4586364	Narainapur	10483948		exact
+Lumbini Pradesh	Banke	4586364	Rapti Sonari	10483949		exact
+Madhesh Pradesh	Bara	4589414	Adarsh kotwal	10529081	Adarshkotwal	similar
+Madhesh Pradesh	Bara	4589414	Baragadhi	10529082		exact
+Madhesh Pradesh	Bara	4589414	Bishrampur	10529073		exact
+Madhesh Pradesh	Bara	4589414	Devtal	10529077		exact
+Madhesh Pradesh	Bara	4589414	Jitpursimara	10529076	Jitpur Simara	similar
+Madhesh Pradesh	Bara	4589414	Kalaiya	10529075		exact
+Madhesh Pradesh	Bara	4589414	Karaiyamai	10529074		exact
+Madhesh Pradesh	Bara	4589414	Kolhabi	10529083		exact
+Madhesh Pradesh	Bara	4589414	Mahagadhimai	10529078		exact
+Madhesh Pradesh	Bara	4589414	Nijgadh	6648070		exact
+Madhesh Pradesh	Bara	4589414	Pacharauta	10529079		exact
+Madhesh Pradesh	Bara	4589414	Parwanipur	10529070		exact
+Madhesh Pradesh	Bara	4589414	Pheta	10529072		exact
+Madhesh Pradesh	Bara	4589414	Prasauni	10529071		exact
+Madhesh Pradesh	Bara	4589414	Simraungadh	10529080		exact
+Madhesh Pradesh	Bara	4589414	Suwarna	10529069		exact
+Lumbini Pradesh	Bardiya	4586363	Badhaiyatal	10488185		exact
+Lumbini Pradesh	Bardiya	4586363	Bansagadhi	10488186		exact
+Lumbini Pradesh	Bardiya	4586363	Barbardiya	10488183		exact
+Lumbini Pradesh	Bardiya	4586363	Geruwa	10488179		exact
+Lumbini Pradesh	Bardiya	4586363	Gulariya	10488184		exact
+Lumbini Pradesh	Bardiya	4586363	Madhuwan	10488182		exact
+Lumbini Pradesh	Bardiya	4586363	Rajapur	10488180		exact
+Lumbini Pradesh	Bardiya	4586363	Thakurbaba	10488181		exact
+Bagmati Pradesh	Bhaktapur	4583251	Bhaktapur	7715519	Bhaktapur Municipality	similar
+Bagmati Pradesh	Bhaktapur	4583251	Changunarayan	10534891	Changunarayan Municipality	similar
+Bagmati Pradesh	Bhaktapur	4583251	Madhyapur Thimi	7715169	Madhyapur Thimi Municipality	similar
+Bagmati Pradesh	Bhaktapur	4583251	Suryabinayak	10534890	Suryabinayak Municipality	similar
+Koshi Pradesh	Bhojpur	4589467	Aamchowk	12379686	Aamchok	similar
+Koshi Pradesh	Bhojpur	4589467	Arun	12379683		exact
+Koshi Pradesh	Bhojpur	4589467	Bhojpur	12379690		exact
+Koshi Pradesh	Bhojpur	4589467	Hatuwagadhi	12379685		exact
+Koshi Pradesh	Bhojpur	4589467	Pauwadungma	12379684		exact
+Koshi Pradesh	Bhojpur	4589467	Ramprasad	12379687	Ramprasad Rai	similar
+Koshi Pradesh	Bhojpur	4589467	Salpasilichho	12379691		exact
+Koshi Pradesh	Bhojpur	4589467	Shadananda	12379689		exact
+Koshi Pradesh	Bhojpur	4589467	Temkemaiyung	12379688	Tyamke Maiyum	review
+Bagmati Pradesh	Chitwan	4589410	Bharatpur	12393267		exact
+Bagmati Pradesh	Chitwan	4589410	Ichchhyakamana	12393266	Ichchhakamana	similar
+Bagmati Pradesh	Chitwan	4589410	Kalika	12393265		exact
+Bagmati Pradesh	Chitwan	4589410	Khairahani	12393263	Khairhani	similar
+Bagmati Pradesh	Chitwan	4589410	Madi	12393268		exact
+Bagmati Pradesh	Chitwan	4589410	Rapti	12393264		exact
+Bagmati Pradesh	Chitwan	4589410	Ratnanagar	12393262		exact
+Sudurpashchim Pradesh	Dadeldhura	4586288	Ajaymeru	10443716		exact
+Sudurpashchim Pradesh	Dadeldhura	4586288	Alital	10443714		exact
+Sudurpashchim Pradesh	Dadeldhura	4586288	Amargadhi	10443717		exact
+Sudurpashchim Pradesh	Dadeldhura	4586288	Bhageshwar	10443715		exact
+Sudurpashchim Pradesh	Dadeldhura	4586288	Ganayapdhura	10443718		exact
+Sudurpashchim Pradesh	Dadeldhura	4586288	Nawadurga	10443719		exact
+Sudurpashchim Pradesh	Dadeldhura	4586288	Parashuram	10443713		exact
+Karnali Pradesh	Dailekh	12228031	Aathabis	11020319		exact
+Karnali Pradesh	Dailekh	12228031	Bhagawatimai	11020320		exact
+Karnali Pradesh	Dailekh	12228031	Bhairabi	11020316		exact
+Karnali Pradesh	Dailekh	12228031	Chamunda Bindrasaini	11020317		exact
+Karnali Pradesh	Dailekh	12228031	Dullu	11020321		exact
+Karnali Pradesh	Dailekh	12228031	Dungeshwor	10472627		exact
+Karnali Pradesh	Dailekh	12228031	Gurans	11020322		exact
+Karnali Pradesh	Dailekh	12228031	Mahabu	11020315		exact
+Karnali Pradesh	Dailekh	12228031	Narayan	5884302		exact
+Karnali Pradesh	Dailekh	12228031	Naumule	11020314		exact
+Karnali Pradesh	Dailekh	12228031	Thantikandh	11020318		exact
+Lumbini Pradesh	Dang	4586360	Babai	10507339		exact
+Lumbini Pradesh	Dang	4586360	Banglachuli	10507330	Bangalachuli	similar
+Lumbini Pradesh	Dang	4586360	Dangisharan	10507337		exact
+Lumbini Pradesh	Dang	4586360	Gadhawa	10507332		exact
+Lumbini Pradesh	Dang	4586360	Ghorahi	10507335		exact
+Lumbini Pradesh	Dang	4586360	Lamahi	10507334		exact
+Lumbini Pradesh	Dang	4586360	Rajpur	10507333		exact
+Lumbini Pradesh	Dang	4586360	Rapti	10507331		exact
+Lumbini Pradesh	Dang	4586360	Shantinagar	10507338		exact
+Lumbini Pradesh	Dang	4586360	Tulsipur	10507336		exact
+Sudurpashchim Pradesh	Darchula	4586290	Apihimal	10468411		exact
+Sudurpashchim Pradesh	Darchula	4586290	Byas	10468412	Byash Municipality	similar
+Sudurpashchim Pradesh	Darchula	4586290	Dunhu	10468413		exact
+Sudurpashchim Pradesh	Darchula	4586290	Lekam	10468418		exact
+Sudurpashchim Pradesh	Darchula	4586290	Mahakali	10468415		exact
+Sudurpashchim Pradesh	Darchula	4586290	Malikaarjun	10468416		exact
+Sudurpashchim Pradesh	Darchula	4586290	Marma	10468410	Marma Municipality	similar
+Sudurpashchim Pradesh	Darchula	4586290	Naugad	10468414		exact
+Sudurpashchim Pradesh	Darchula	4586290	Shailyashikhar	10468417	Shailyashikhar Municipality	similar
+Bagmati Pradesh	Dhading	4583249	Benighat Rorang	10524866		exact
+Bagmati Pradesh	Dhading	4583249	Dhunibesi	10524862		exact
+Bagmati Pradesh	Dhading	4583249	Gajuri	10524864		exact
+Bagmati Pradesh	Dhading	4583249	Galchi	10524865	Galchhi	similar
+Bagmati Pradesh	Dhading	4583249	Gangajamuna	10524871		exact
+Bagmati Pradesh	Dhading	4583249	Jwalamukhi	10524868		exact
+Bagmati Pradesh	Dhading	4583249	Khaniyabash	10524872		exact
+Bagmati Pradesh	Dhading	4583249	Netrawati Dabjong	10524870		exact
+Bagmati Pradesh	Dhading	4583249	Nilakantha	7437233		exact
+Bagmati Pradesh	Dhading	4583249	Rubi Valley	10524873		exact
+Bagmati Pradesh	Dhading	4583249	Siddhalek	10524867		exact
+Bagmati Pradesh	Dhading	4583249	Thakre	10524863		exact
+Bagmati Pradesh	Dhading	4583249	Tripura Sundari	10524869		exact
+Koshi Pradesh	Dhankuta	4589466	Chaubise	12379736		exact
+Koshi Pradesh	Dhankuta	4589466	Chhathar Jorpati	12379734		exact
+Koshi Pradesh	Dhankuta	4589466	Dhankuta	12379740		exact
+Koshi Pradesh	Dhankuta	4589466	Mahalaxmi	12379739		exact
+Koshi Pradesh	Dhankuta	4589466	Pakhribas	12379738		exact
+Koshi Pradesh	Dhankuta	4589466	Sangurigadhi	12379737		exact
+Koshi Pradesh	Dhankuta	4589466	Shahidbhumi	10476914		exact
+Madhesh Pradesh	Dhanusha	4589412	Aaurahi	10426066		exact
+Madhesh Pradesh	Dhanusha	4589412	Bateshwor	10426063		exact
+Madhesh Pradesh	Dhanusha	4589412	Bideha	10426077		exact
+Madhesh Pradesh	Dhanusha	4589412	Chhireshwarnath	10426072	Kshireshwornath	similar
+Madhesh Pradesh	Dhanusha	4589412	Dhanauji	10426068		exact
+Madhesh Pradesh	Dhanusha	4589412	Dhanusadham	7680219		exact
+Madhesh Pradesh	Dhanusha	4589412	Ganeshman Charnath	10426074		exact
+Madhesh Pradesh	Dhanusha	4589412	Hansapur	10426070		exact
+Madhesh Pradesh	Dhanusha	4589412	Janaknandani	10426079		exact
+Madhesh Pradesh	Dhanusha	4589412	Janakpurdham	10426065	Janakpur	similar
+Madhesh Pradesh	Dhanusha	4589412	Kamala	10426078		exact
+Madhesh Pradesh	Dhanusha	4589412	Lakshminiya	10426069		exact
+Madhesh Pradesh	Dhanusha	4589412	Mithila	10426073		exact
+Madhesh Pradesh	Dhanusha	4589412	Mithila Bihari	10426071		exact
+Madhesh Pradesh	Dhanusha	4589412	Mukhiyapatti Musarmiya	10426064		exact
+Madhesh Pradesh	Dhanusha	4589412	Nagarain	10426067		exact
+Madhesh Pradesh	Dhanusha	4589412	Sabaila	10426075		exact
+Madhesh Pradesh	Dhanusha	4589412	Sahidnagar	10426076	Shahidnagar	similar
+Bagmati Pradesh	Dolakha	4589411	Baiteshwor	10427742		exact
+Bagmati Pradesh	Dolakha	4589411	Bhimeshwor	10430163		exact
+Bagmati Pradesh	Dolakha	4589411	Bigu	10430165		exact
+Bagmati Pradesh	Dolakha	4589411	Gaurishankar	10427745		exact
+Bagmati Pradesh	Dolakha	4589411	Jiri	10427744		exact
+Bagmati Pradesh	Dolakha	4589411	Kalinchok	10430164		exact
+Bagmati Pradesh	Dolakha	4589411	Melung	10427743		exact
+Bagmati Pradesh	Dolakha	4589411	Sailung	10430162		exact
+Bagmati Pradesh	Dolakha	4589411	Tamakoshi	10430161		exact
+Karnali Pradesh	Dolpa	4586359	Chharka Tangsong	10495603		exact
+Karnali Pradesh	Dolpa	4586359	Dolpo Buddha	10495604		exact
+Karnali Pradesh	Dolpa	4586359	Jagadulla	10495606		exact
+Karnali Pradesh	Dolpa	4586359	Kaike	10495602		exact
+Karnali Pradesh	Dolpa	4586359	Mudkechula	10495605	Mudchekula	similar
+Karnali Pradesh	Dolpa	4586359	Shey Phoksundo	10495607		exact
+Karnali Pradesh	Dolpa	4586359	Thuli Bheri	10495601		exact
+Karnali Pradesh	Dolpa	4586359	Tripurasundari	10495600		exact
+Sudurpashchim Pradesh	Doti	4586289	Adharsha	10466480		exact
+Sudurpashchim Pradesh	Doti	4586289	Badikedar	10466484		exact
+Sudurpashchim Pradesh	Doti	4586289	Bogtan Foodsil	10466483	Bogtan	review
+Sudurpashchim Pradesh	Doti	4586289	Dipayal Silgadi	10466481		exact
+Sudurpashchim Pradesh	Doti	4586289	Jorayal	10466485		exact
+Sudurpashchim Pradesh	Doti	4586289	K I Singh	10466482		exact
+Sudurpashchim Pradesh	Doti	4586289	Purbichauki	10466478		exact
+Sudurpashchim Pradesh	Doti	4586289	Sayal	10466479		exact
+Sudurpashchim Pradesh	Doti	4586289	Shikhar	10466486		exact
+Gandaki Pradesh	Gorkha	4588150	Aarughat	10524451		exact
+Gandaki Pradesh	Gorkha	4588150	Ajirkot	10524454		exact
+Gandaki Pradesh	Gorkha	4588150	Barpak Sulikot	10524453	Sulikot	review
+Gandaki Pradesh	Gorkha	4588150	Bhimsenthapa	10524450	Bhimsen	review
+Gandaki Pradesh	Gorkha	4588150	Chum Nubri	10524455		exact
+Gandaki Pradesh	Gorkha	4588150	Dharche	10524452		exact
+Gandaki Pradesh	Gorkha	4588150	Gandaki	10524448		exact
+Gandaki Pradesh	Gorkha	4588150	Gorkha	10524445		exact
+Gandaki Pradesh	Gorkha	4588150	Palungtar	10524446		exact
+Gandaki Pradesh	Gorkha	4588150	Sahid Lakhan	10524449		exact
+Gandaki Pradesh	Gorkha	4588150	Siranchok	10524447		exact
+Lumbini Pradesh	Gulmi	4589559	Chandrakot	10512631		exact
+Lumbini Pradesh	Gulmi	4589559	Chatrakot	10512627		exact
+Lumbini Pradesh	Gulmi	4589559	Dhurkot	10512635		exact
+Lumbini Pradesh	Gulmi	4589559	Gulmidarbar	10512626		exact
+Lumbini Pradesh	Gulmi	4589559	Isma	10512634		exact
+Lumbini Pradesh	Gulmi	4589559	Kaligandaki	10512630		exact
+Lumbini Pradesh	Gulmi	4589559	Madane	10512637		exact
+Lumbini Pradesh	Gulmi	4589559	Malika	10512636		exact
+Lumbini Pradesh	Gulmi	4589559	Musikot	10512633		exact
+Lumbini Pradesh	Gulmi	4589559	Resunga	5776709		exact
+Lumbini Pradesh	Gulmi	4589559	Ruru	10512628		exact
+Lumbini Pradesh	Gulmi	4589559	Satyawati	10512629		exact
+Karnali Pradesh	Humla	4586370	Adanchuli	10476380		exact
+Karnali Pradesh	Humla	4586370	Chankheli	10476382		exact
+Karnali Pradesh	Humla	4586370	Kharpunath	10476383		exact
+Karnali Pradesh	Humla	4586370	Namkha	10476385		exact
+Karnali Pradesh	Humla	4586370	Sarkegad	10476381		exact
+Karnali Pradesh	Humla	4586370	Simkot	10476384		exact
+Karnali Pradesh	Humla	4586370	Tanjakot	10476379		exact
+Koshi Pradesh	Ilam	4589476	Chulachuli	10419547		exact
+Koshi Pradesh	Ilam	4589476	Deumai	10419544		exact
+Koshi Pradesh	Ilam	4589476	Fakphokthum	10419545		exact
+Koshi Pradesh	Ilam	4589476	Illam	10419543	Ilam	similar
+Koshi Pradesh	Ilam	4589476	Mai	16021219		exact
+Koshi Pradesh	Ilam	4589476	Maijogmai	10419542		exact
+Koshi Pradesh	Ilam	4589476	Mangsebung	10419546		exact
+Koshi Pradesh	Ilam	4589476	Rong	10419550		exact
+Koshi Pradesh	Ilam	4589476	Sandakpur	10419541		exact
+Koshi Pradesh	Ilam	4589476	Suryodaya	10419548		exact
+Karnali Pradesh	Jajarkot	4586357	Barekot	10491217		exact
+Karnali Pradesh	Jajarkot	4586357	Bheri	10491219		exact
+Karnali Pradesh	Jajarkot	4586357	Chhedagad	10490848		exact
+Karnali Pradesh	Jajarkot	4586357	Junichande	10491216		exact
+Karnali Pradesh	Jajarkot	4586357	Kuse	10490849		exact
+Karnali Pradesh	Jajarkot	4586357	Nalagad	10491218	Tribeni Nalagad	review
+Karnali Pradesh	Jajarkot	4586357	Shiwalaya	10490850		exact
+Koshi Pradesh	Jhapa	7522458	Arjundhara	10418479		exact
+Koshi Pradesh	Jhapa	7522458	Barhadashi	10418483		exact
+Koshi Pradesh	Jhapa	7522458	Bhadrapur	10418485		exact
+Koshi Pradesh	Jhapa	7522458	Birtamod	10418481		exact
+Koshi Pradesh	Jhapa	7522458	Buddhashanti	10418480		exact
+Koshi Pradesh	Jhapa	7522458	Damak	7405325		exact
+Koshi Pradesh	Jhapa	7522458	Gauradhaha	7417879	Gauradaha	similar
+Koshi Pradesh	Jhapa	7522458	Gauriganj	10418475		exact
+Koshi Pradesh	Jhapa	7522458	Haldibari	10418484		exact
+Koshi Pradesh	Jhapa	7522458	Jhapa	10418476		exact
+Koshi Pradesh	Jhapa	7522458	Kachankawal	10418486		exact
+Koshi Pradesh	Jhapa	7522458	Kamal	10418474		exact
+Koshi Pradesh	Jhapa	7522458	Kankai	10418478		exact
+Koshi Pradesh	Jhapa	7522458	Mechinagar	10418482		exact
+Koshi Pradesh	Jhapa	7522458	Shivasataxi	10418477		exact
+Karnali Pradesh	Jumla	15588737	Chandannath	10472734		exact
+Karnali Pradesh	Jumla	15588737	Guthichaur	10496405		exact
+Karnali Pradesh	Jumla	15588737	Hima	10496402	Hima Rural Municipality	similar
+Karnali Pradesh	Jumla	15588737	Kanakasundari	10496400		exact
+Karnali Pradesh	Jumla	15588737	Patrasi	10496399		exact
+Karnali Pradesh	Jumla	15588737	Sinja	10496401		exact
+Karnali Pradesh	Jumla	15588737	Tatopani	10496404		exact
+Karnali Pradesh	Jumla	15588737	Tila	10496403	Tila Rural Municipality	similar
+Sudurpashchim Pradesh	Kailali	4586287	Bardagoriya	10466219		exact
+Sudurpashchim Pradesh	Kailali	4586287	Bhajani	10466216		exact
+Sudurpashchim Pradesh	Kailali	4586287	Chure	10466213		exact
+Sudurpashchim Pradesh	Kailali	4586287	Dhangadhi	10466222		exact
+Sudurpashchim Pradesh	Kailali	4586287	Gauriganga	10465205		exact
+Sudurpashchim Pradesh	Kailali	4586287	Ghodaghodi	10466220	Ghodagodhi	similar
+Sudurpashchim Pradesh	Kailali	4586287	Godawari	10465203		exact
+Sudurpashchim Pradesh	Kailali	4586287	Janaki	10466215		exact
+Sudurpashchim Pradesh	Kailali	4586287	Joshipur	10466217		exact
+Sudurpashchim Pradesh	Kailali	4586287	Kailari	10466221		exact
+Sudurpashchim Pradesh	Kailali	4586287	Lamkichuha	10466218		exact
+Sudurpashchim Pradesh	Kailali	4586287	Mohanyal	10465204		exact
+Sudurpashchim Pradesh	Kailali	4586287	Tikapur	10466214		exact
+Karnali Pradesh	Kalikot	4586361	Khandachakra	10482041		exact
+Karnali Pradesh	Kalikot	4586361	Mahawai	10482038		exact
+Karnali Pradesh	Kalikot	4586361	Naraharinath	10482042		exact
+Karnali Pradesh	Kalikot	4586361	Pachaljharana	10480271		exact
+Karnali Pradesh	Kalikot	4586361	Palata	10480272		exact
+Karnali Pradesh	Kalikot	4586361	Raskot	10482044		exact
+Karnali Pradesh	Kalikot	4586361	Sanni Tribeni	10482043		exact
+Karnali Pradesh	Kalikot	4586361	Subha Kalika	10482040	Kalika	review
+Karnali Pradesh	Kalikot	4586361	Tilagufa	10482039	Tilagufa Municipality	similar
+Sudurpashchim Pradesh	Kanchanpur	4586286	Bedkot	5926263		exact
+Sudurpashchim Pradesh	Kanchanpur	4586286	Belauri	5927493		exact
+Sudurpashchim Pradesh	Kanchanpur	4586286	Beldandi	10458350		exact
+Sudurpashchim Pradesh	Kanchanpur	4586286	Bhimdatta	10451010		exact
+Sudurpashchim Pradesh	Kanchanpur	4586286	Krishnapur	10458352		exact
+Sudurpashchim Pradesh	Kanchanpur	4586286	Laljhandi	10458349	Laljhadi	similar
+Sudurpashchim Pradesh	Kanchanpur	4586286	Mahakali	10451009		exact
+Sudurpashchim Pradesh	Kanchanpur	4586286	Punarbas	5927686		exact
+Sudurpashchim Pradesh	Kanchanpur	4586286	Shuklaphanta	10458353		exact
+Lumbini Pradesh	Kapilbastu	4589558	Banganga	10508283		exact
+Lumbini Pradesh	Kapilbastu	4589558	Bijayanagar	10508288		exact
+Lumbini Pradesh	Kapilbastu	4589558	Buddhabhumi	10508285		exact
+Lumbini Pradesh	Kapilbastu	4589558	Kapilbastu	10508279		exact
+Lumbini Pradesh	Kapilbastu	4589558	Krishnanagar	10508287		exact
+Lumbini Pradesh	Kapilbastu	4589558	Maharajgunj	10508286		exact
+Lumbini Pradesh	Kapilbastu	4589558	Mayadevi	10508281		exact
+Lumbini Pradesh	Kapilbastu	4589558	Shivaraj	10508284		exact
+Lumbini Pradesh	Kapilbastu	4589558	Suddhodhan	10508282		exact
+Lumbini Pradesh	Kapilbastu	4589558	Yashodhara	10508280	Yasodhara	similar
+Gandaki Pradesh	Kaski	4588149	Annapurna	10543806		exact
+Gandaki Pradesh	Kaski	4588149	Machhapuchchhre	10543808		exact
+Gandaki Pradesh	Kaski	4588149	Madi	10543809		exact
+Gandaki Pradesh	Kaski	4588149	Pokhara	6104486		exact
+Gandaki Pradesh	Kaski	4588149	Rupa	10543807		exact
+Bagmati Pradesh	Kathmandu	4583247	Budhanilakantha	12394681	Budhanilkantha Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Chandragiri	12394675	Chandragiri Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Dakshinkali	12394674	Dakshinkali Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Gokarneshwor	12394682	Gokarneshwar Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Kageshwori Manahora	12394683	Kageshwori Manohara Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Kathmandu	12394677	Kathmandu Metropolitan City	similar
+Bagmati Pradesh	Kathmandu	4583247	Kirtipur	12394676	Kirtipur Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Nagarjun	12394678	Nagarjun Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Shankharapur	12394684		exact
+Bagmati Pradesh	Kathmandu	4583247	Tarakeshwor	12394679	Tarakeshwar Municipality	similar
+Bagmati Pradesh	Kathmandu	4583247	Tokha	12394680	Tokha Municipality	similar
+Bagmati Pradesh	Kavrepalanchok	4583248	Banepa	12394201		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Bethanchowk	12394204	Bethanchok	similar
+Bagmati Pradesh	Kavrepalanchok	4583248	Bhumlu	12394194		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Chaurideurali	12394195	Chaunri Deurali	similar
+Bagmati Pradesh	Kavrepalanchok	4583248	Dhulikhel	12394199		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Khanikhola	12394205		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Mahabharat	12394206		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Mandandeupur	12394202		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Namobuddha	12394198		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Panauti	12394203	Paunauti	similar
+Bagmati Pradesh	Kavrepalanchok	4583248	Panchkhal	12394200		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Roshi	12394197		exact
+Bagmati Pradesh	Kavrepalanchok	4583248	Temal	12394196		exact
+Koshi Pradesh	Khotang	4589464	Ainselukhark	10432875	Aiselukharka	similar
+Koshi Pradesh	Khotang	4589464	Barahapokhari	10433055		exact
+Koshi Pradesh	Khotang	4589464	Diktel Rupakot Majhuwagadhi	10432871		exact
+Koshi Pradesh	Khotang	4589464	Diprung	10433057	Diprung Chuichumma	review
+Koshi Pradesh	Khotang	4589464	Halesi Tuwachung	10432872		exact
+Koshi Pradesh	Khotang	4589464	Jantedhunga	10433054		exact
+Koshi Pradesh	Khotang	4589464	Kepilasagadhi	10432874		exact
+Koshi Pradesh	Khotang	4589464	Khotehang	10433056		exact
+Koshi Pradesh	Khotang	4589464	Rawa Besi	10432873		exact
+Koshi Pradesh	Khotang	4589464	Sakela	10432870		exact
+Bagmati Pradesh	Lalitpur	4583253	Bagmati	10535030		exact
+Bagmati Pradesh	Lalitpur	4583253	Godawari	10535033		exact
+Bagmati Pradesh	Lalitpur	4583253	Konjyosom	10535032		exact
+Bagmati Pradesh	Lalitpur	4583253	Lalitpur	10535034	Lalitpur Metropolitan City	similar
+Bagmati Pradesh	Lalitpur	4583253	Mahalaxmi	10535035	Mahalaxmi Municipality	similar
+Bagmati Pradesh	Lalitpur	4583253	Mahankal	10535031		exact
+Gandaki Pradesh	Lamjung	4588153	Besishahar	10523832		exact
+Gandaki Pradesh	Lamjung	4588153	Dordi	10523829		exact
+Gandaki Pradesh	Lamjung	4588153	Dudhpokhari	10523828		exact
+Gandaki Pradesh	Lamjung	4588153	Kwholasothar	10523834		exact
+Gandaki Pradesh	Lamjung	4588153	MadhyaNepal	10523833	Madhya Nepal	similar
+Gandaki Pradesh	Lamjung	4588153	Marsyangdi	10523835		exact
+Gandaki Pradesh	Lamjung	4588153	Rainas	10523830		exact
+Gandaki Pradesh	Lamjung	4588153	Sundarbazar	10523831		exact
+Madhesh Pradesh	Mahottari	4589416	Aurahi	10534192		exact
+Madhesh Pradesh	Mahottari	4589416	Balwa	10534186		exact
+Madhesh Pradesh	Mahottari	4589416	Bardibas	10534195		exact
+Madhesh Pradesh	Mahottari	4589416	Bhangaha	10534191		exact
+Madhesh Pradesh	Mahottari	4589416	Ekdanra	10534183		exact
+Madhesh Pradesh	Mahottari	4589416	Gaushala	10534194		exact
+Madhesh Pradesh	Mahottari	4589416	Jaleswor	10534182	Jaleswar	similar
+Madhesh Pradesh	Mahottari	4589416	Loharpatti	10534190		exact
+Madhesh Pradesh	Mahottari	4589416	Mahottari	10534184		exact
+Madhesh Pradesh	Mahottari	4589416	Manra Siswa	10534185		exact
+Madhesh Pradesh	Mahottari	4589416	Matihani	10534181		exact
+Madhesh Pradesh	Mahottari	4589416	Pipra	10534189		exact
+Madhesh Pradesh	Mahottari	4589416	Ramgopalpur	10534187		exact
+Madhesh Pradesh	Mahottari	4589416	Samsi	10534188		exact
+Madhesh Pradesh	Mahottari	4589416	Sonama	10534193		exact
+Bagmati Pradesh	Makwanpur	4589415	Bagmati	10537759		exact
+Bagmati Pradesh	Makwanpur	4589415	Bakaiya	10541346		exact
+Bagmati Pradesh	Makwanpur	4589415	Bhimphedi	10537758		exact
+Bagmati Pradesh	Makwanpur	4589415	Hetauda	5862115		exact
+Bagmati Pradesh	Makwanpur	4589415	Indrasarowar	10541347	Indrasarowar Rural Municipality	similar
+Bagmati Pradesh	Makwanpur	4589415	Kailash	10541345		exact
+Bagmati Pradesh	Makwanpur	4589415	Makawanpurgadhi	10537757		exact
+Bagmati Pradesh	Makwanpur	4589415	Manahari	10541343		exact
+Bagmati Pradesh	Makwanpur	4589415	Raksirang	10541344		exact
+Bagmati Pradesh	Makwanpur	4589415	Thaha	10541342		exact
+Gandaki Pradesh	Manang	4588152	Chame	10516305		exact
+Gandaki Pradesh	Manang	4588152	Manang Ingshyang	10516302	Neshyang	review
+Gandaki Pradesh	Manang	4588152	Narpa Bhumi	10516303	Narphu	review
+Gandaki Pradesh	Manang	4588152	Narshon	10516304	Nashong	similar
+Koshi Pradesh	Morang	4589468	Belbari	10433480		exact
+Koshi Pradesh	Morang	4589468	Biratnagar	10433476		exact
+Koshi Pradesh	Morang	4589468	Budhiganga	10433477		exact
+Koshi Pradesh	Morang	4589468	Dhanpalthan	10433615		exact
+Koshi Pradesh	Morang	4589468	Gramthan	10433478		exact
+Koshi Pradesh	Morang	4589468	Jahada	10433616		exact
+Koshi Pradesh	Morang	4589468	Kanepokhari	10433481		exact
+Koshi Pradesh	Morang	4589468	Katahari	10433618		exact
+Koshi Pradesh	Morang	4589468	Kerabari	10433199		exact
+Koshi Pradesh	Morang	4589468	Letang	10433200		exact
+Koshi Pradesh	Morang	4589468	Miklajung	10433202		exact
+Koshi Pradesh	Morang	4589468	Pathari Shanishchare	10433482		exact
+Koshi Pradesh	Morang	4589468	Rangeli	10433617		exact
+Koshi Pradesh	Morang	4589468	Ratuwamai	10433613		exact
+Koshi Pradesh	Morang	4589468	Sundarharaicha	10433479		exact
+Koshi Pradesh	Morang	4589468	Sunwarshi	10433614	Sunavarshi	similar
+Koshi Pradesh	Morang	4589468	Uralabari	10433201	Urlabari	similar
+Karnali Pradesh	Mugu	4586365	Chhayanath Rara	10480148		exact
+Karnali Pradesh	Mugu	4586365	Khatyad	10480150		exact
+Karnali Pradesh	Mugu	4586365	Mugum Karmarong	10480147		exact
+Karnali Pradesh	Mugu	4586365	Soru	10480149		exact
+Gandaki Pradesh	Mustang	4588145	Gharapjhong	10497175		exact
+Gandaki Pradesh	Mustang	4588145	Lo-Ghekar Damodarkunda	10497178	Dalome	review
+Gandaki Pradesh	Mustang	4588145	Lomanthang	10497177		exact
+Gandaki Pradesh	Mustang	4588145	Thasang	10497176		exact
+Gandaki Pradesh	Mustang	4588145	Waragung Muktikhsetra	10497174	Barhagaun Muktikhsetra	similar
+Gandaki Pradesh	Myagdi	4588146	Annapurna	10515350		exact
+Gandaki Pradesh	Myagdi	4588146	Beni	10515349		exact
+Gandaki Pradesh	Myagdi	4588146	Dhaulagiri	10515352		exact
+Gandaki Pradesh	Myagdi	4588146	Malika	10515348		exact
+Gandaki Pradesh	Myagdi	4588146	Mangala	10515347		exact
+Gandaki Pradesh	Myagdi	4588146	Raghuganga	10515351		exact
+Lumbini Pradesh	Nawalparasi West	4589560	Bardaghat	10492506	Nawalparasi West / Bardaghat Susta	review
+Lumbini Pradesh	Nawalparasi West	4589560	Palhi Nandan	10491402		exact
+Lumbini Pradesh	Nawalparasi West	4589560	Pratappur	10491403		exact
+Lumbini Pradesh	Nawalparasi West	4589560	Ramgram	10492504		exact
+Lumbini Pradesh	Nawalparasi West	4589560	Sarawal	10492505		exact
+Lumbini Pradesh	Nawalparasi West	4589560	Sunwal	10492503		exact
+Lumbini Pradesh	Nawalparasi West	4589560	Susta	10491404		exact
+Bagmati Pradesh	Nuwakot	4583250	Belkotgadhi	16106342		exact
+Bagmati Pradesh	Nuwakot	4583250	Bidur	10534785		exact
+Bagmati Pradesh	Nuwakot	4583250	Dupcheshwar	10534793	Ducheshwar	similar
+Bagmati Pradesh	Nuwakot	4583250	Kakani	16106343		exact
+Bagmati Pradesh	Nuwakot	4583250	Kispang	10534782		exact
+Bagmati Pradesh	Nuwakot	4583250	Likhu	10534790		exact
+Bagmati Pradesh	Nuwakot	4583250	Myagang	10534783	Myagang Gaunpalika	similar
+Bagmati Pradesh	Nuwakot	4583250	Panchakanya	10534789		exact
+Bagmati Pradesh	Nuwakot	4583250	Shivapuri	10534788		exact
+Bagmati Pradesh	Nuwakot	4583250	Suryagadhi	10534791		exact
+Bagmati Pradesh	Nuwakot	4583250	Tadi	10534792		exact
+Bagmati Pradesh	Nuwakot	4583250	Tarkeshwar	10534784		exact
+Koshi Pradesh	Okhaldhunga	4589463	Champadevi	10434096		exact
+Koshi Pradesh	Okhaldhunga	4589463	Chisankhugadhi	10434101		exact
+Koshi Pradesh	Okhaldhunga	4589463	Khijidemba	10434098		exact
+Koshi Pradesh	Okhaldhunga	4589463	Likhu	10434097		exact
+Koshi Pradesh	Okhaldhunga	4589463	Manebhanjyang	10436729		exact
+Koshi Pradesh	Okhaldhunga	4589463	Molung	10434099		exact
+Koshi Pradesh	Okhaldhunga	4589463	Siddhicharan	10434100		exact
+Koshi Pradesh	Okhaldhunga	4589463	Sunkoshi	10436730		exact
+Koshi Pradesh	Pachthar	4589479	Falelung	12378497		exact
+Koshi Pradesh	Pachthar	4589479	Falgunanda	12378651		exact
+Koshi Pradesh	Pachthar	4589479	Hilihang	12378636		exact
+Koshi Pradesh	Pachthar	4589479	Kummayak	12378706		exact
+Koshi Pradesh	Pachthar	4589479	Miklajung	12378676	Miklajung (Panchthar)	similar
+Koshi Pradesh	Pachthar	4589479	Phidim	12378586		exact
+Koshi Pradesh	Pachthar	4589479	Tumbewa	12378705		exact
+Koshi Pradesh	Pachthar	4589479	Yangwarak	12378464		exact
+Lumbini Pradesh	Palpa	4589561	Bagnaskali	12409109		exact
+Lumbini Pradesh	Palpa	4589561	Mathagadhi	12409111		exact
+Lumbini Pradesh	Palpa	4589561	Nisdi	12409113		exact
+Lumbini Pradesh	Palpa	4589561	Purbakhola	12409112		exact
+Lumbini Pradesh	Palpa	4589561	Rainadevi	12409106	Rainadevi Chhahara	review
+Lumbini Pradesh	Palpa	4589561	Rambha	12409110		exact
+Lumbini Pradesh	Palpa	4589561	Rampur	12409114		exact
+Lumbini Pradesh	Palpa	4589561	Ribdikot	12409107		exact
+Lumbini Pradesh	Palpa	4589561	Tansen	12409108		exact
+Lumbini Pradesh	Palpa	4589561	Tinau	12409105		exact
+Gandaki Pradesh	Parbat	4588143	Bihadi	10515188		exact
+Gandaki Pradesh	Parbat	4588143	Jaljala	10515183		exact
+Gandaki Pradesh	Parbat	4588143	Kushma	10515184		exact
+Gandaki Pradesh	Parbat	4588143	Mahashila	10515186		exact
+Gandaki Pradesh	Parbat	4588143	Modi	8909942		exact
+Gandaki Pradesh	Parbat	4588143	Painyu	10515187		exact
+Gandaki Pradesh	Parbat	4588143	Phalebas	10515185		exact
+Madhesh Pradesh	Parsa	4589413	Bahudaramai	12389707	Bahudarmai	similar
+Madhesh Pradesh	Parsa	4589413	Bindabasini	12389592		exact
+Madhesh Pradesh	Parsa	4589413	Birgunj	12389468		exact
+Madhesh Pradesh	Parsa	4589413	Chhipaharmai	12389568	Chhipahrmai	similar
+Madhesh Pradesh	Parsa	4589413	Dhobini	12389564		exact
+Madhesh Pradesh	Parsa	4589413	Jagarnathpur	12389542		exact
+Madhesh Pradesh	Parsa	4589413	Jirabhawani	12389521		exact
+Madhesh Pradesh	Parsa	4589413	Kalikamai	12389606		exact
+Madhesh Pradesh	Parsa	4589413	Pakaha mainpur	12389577	Pakaha Mainpur	similar
+Madhesh Pradesh	Parsa	4589413	Parsagadhi	12389469		exact
+Madhesh Pradesh	Parsa	4589413	Paterwa sugauli	12389492	Paterwa Sugauli	similar
+Madhesh Pradesh	Parsa	4589413	Pokhariya	12389685		exact
+Madhesh Pradesh	Parsa	4589413	Sakhuwa Prasauni	12389487		exact
+Madhesh Pradesh	Parsa	4589413	Thori	12389523		exact
+Lumbini Pradesh	Pyuthan	4586362	Ayirabat	10507715	Ayirabati	similar
+Lumbini Pradesh	Pyuthan	4586362	Gaumukhi	10507712		exact
+Lumbini Pradesh	Pyuthan	4586362	Jhimruk	10507713		exact
+Lumbini Pradesh	Pyuthan	4586362	Mallarani	10507714		exact
+Lumbini Pradesh	Pyuthan	4586362	Mandavi	10507717		exact
+Lumbini Pradesh	Pyuthan	4586362	Naubahini	10507711		exact
+Lumbini Pradesh	Pyuthan	4586362	Sarumarani	10507716		exact
+Lumbini Pradesh	Pyuthan	4586362	Sworgadwary	10507719		exact
+Bagmati Pradesh	Ramechhap	4589417	Doramba	12393598	Doramba Sailung	review
+Bagmati Pradesh	Ramechhap	4589417	Gokulganga	12393603		exact
+Bagmati Pradesh	Ramechhap	4589417	Khadadevi	12393599	Khandadevi	similar
+Bagmati Pradesh	Ramechhap	4589417	Likhu Tamakoshi	12393602		exact
+Bagmati Pradesh	Ramechhap	4589417	Manthali	12393600		exact
+Bagmati Pradesh	Ramechhap	4589417	Ramechhap	12393601		exact
+Bagmati Pradesh	Ramechhap	4589417	Sunapati	12393597		exact
+Bagmati Pradesh	Ramechhap	4589417	Umakunda	12393604		exact
+Bagmati Pradesh	Rasuwa	4583252	Amachodingmo	10529088	Aamachhodingmo	similar
+Bagmati Pradesh	Rasuwa	4583252	Gosaikunda	10529084		exact
+Bagmati Pradesh	Rasuwa	4583252	Kalika	10529085		exact
+Bagmati Pradesh	Rasuwa	4583252	Naukunda	10529087		exact
+Bagmati Pradesh	Rasuwa	4583252	Uttargaya	10529086		exact
+Madhesh Pradesh	Rautahat	4589418	Baudhimai	10529690		exact
+Madhesh Pradesh	Rautahat	4589418	Brindaban	10529694		exact
+Madhesh Pradesh	Rautahat	4589418	Chandrapur	10529695		exact
+Madhesh Pradesh	Rautahat	4589418	Dewahi Gonahi	10529691		exact
+Madhesh Pradesh	Rautahat	4589418	Durga Bhagwati	10529686		exact
+Madhesh Pradesh	Rautahat	4589418	Gadhimai	10529689		exact
+Madhesh Pradesh	Rautahat	4589418	Garuda	10529693		exact
+Madhesh Pradesh	Rautahat	4589418	Gaur	6823504		exact
+Madhesh Pradesh	Rautahat	4589418	Gujara	10529696		exact
+Madhesh Pradesh	Rautahat	4589418	Ishanath	10529681		exact
+Madhesh Pradesh	Rautahat	4589418	Katahariya	10529692		exact
+Madhesh Pradesh	Rautahat	4589418	Madhav Narayan	10529688		exact
+Madhesh Pradesh	Rautahat	4589418	Maulapur	10529683		exact
+Madhesh Pradesh	Rautahat	4589418	Paroha	10529682		exact
+Madhesh Pradesh	Rautahat	4589418	Phatuwa Bijayapur	10529697		exact
+Madhesh Pradesh	Rautahat	4589418	Rajdevi	10529685		exact
+Madhesh Pradesh	Rautahat	4589418	Rajpur	10529684		exact
+Madhesh Pradesh	Rautahat	4589418	Yemunamai	10529687		exact
+Lumbini Pradesh	Rolpa	4586367	Gangadev	10507525	Duikholi	review
+Lumbini Pradesh	Rolpa	4586367	Lungri	10507522	Lungri rural municipality	similar
+Lumbini Pradesh	Rolpa	4586367	Madi	10507526		exact
+Lumbini Pradesh	Rolpa	4586367	Pariwartan	10507528	Sukidaha	review
+Lumbini Pradesh	Rolpa	4586367	Rolpa	10507521		exact
+Lumbini Pradesh	Rolpa	4586367	Runtigadi	10507529		exact
+Lumbini Pradesh	Rolpa	4586367	Sunchhahari	10507523		exact
+Lumbini Pradesh	Rolpa	4586367	Sunil Smriti	10507520	Suwarnabati	review
+Lumbini Pradesh	Rolpa	4586367	Thawang	10507524		exact
+Lumbini Pradesh	Rolpa	4586367	Tribeni	10507527		exact
+Lumbini Pradesh	Rupandehi	4586049	Butwal	12409358		exact
+Lumbini Pradesh	Rupandehi	4586049	Devdaha	12409356		exact
+Lumbini Pradesh	Rupandehi	4586049	Gaidahawa	12409348	Gaidhawa	similar
+Lumbini Pradesh	Rupandehi	4586049	Kanchan	12409349		exact
+Lumbini Pradesh	Rupandehi	4586049	Kotahimai	12409347		exact
+Lumbini Pradesh	Rupandehi	4586049	Lumbini Sanskritik	12409344		exact
+Lumbini Pradesh	Rupandehi	4586049	Marchawari	12409346	Marchawarimai	similar
+Lumbini Pradesh	Rupandehi	4586049	Mayadevi	12409352		exact
+Lumbini Pradesh	Rupandehi	4586049	Omsatiya	12409355		exact
+Lumbini Pradesh	Rupandehi	4586049	Rohini	12409354		exact
+Lumbini Pradesh	Rupandehi	4586049	Sammarimai	12409345		exact
+Lumbini Pradesh	Rupandehi	4586049	Siddharthanagar	12409353		exact
+Lumbini Pradesh	Rupandehi	4586049	Siyari	12409351		exact
+Lumbini Pradesh	Rupandehi	4586049	Sudhdhodhan	12409350	Shuddhodhan	similar
+Lumbini Pradesh	Rupandehi	4586049	Tillotama	12409357	Tilottama	similar
+Karnali Pradesh	Salyan	4586368	Bagchaur	10507084		exact
+Karnali Pradesh	Salyan	4586368	Bangad	10507085	Bangad Kupinde	review
+Karnali Pradesh	Salyan	4586368	Chhatreshwori	10507087		exact
+Karnali Pradesh	Salyan	4586368	Darma	10507083		exact
+Karnali Pradesh	Salyan	4586368	Kalimati	10507090		exact
+Karnali Pradesh	Salyan	4586368	Kapurkot	10507088		exact
+Karnali Pradesh	Salyan	4586368	Kumakh	10507082	Kukmakhmalika	review
+Karnali Pradesh	Salyan	4586368	Sharada	10507086		exact
+Karnali Pradesh	Salyan	4586368	Siddha Kumakh	10507081	Dhorchaur	review
+Karnali Pradesh	Salyan	4586368	Tribeni	10507089		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Bhotkhola	10420679		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Chainpur	10420688		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Chichila	10420682		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Dharmadevi	10420686		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Khandbari	10420684		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Madi	10420687		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Makalu	10420680		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Panchakhapan	10420685		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Sabhapokhari	10420683		exact
+Koshi Pradesh	Sankhuwasabha	4589469	Silichong	10420681		exact
+Madhesh Pradesh	Saptari	4589470	Agnisair Krishna Savaran	10328456	Agnisar Krishna Savaran	similar
+Madhesh Pradesh	Saptari	4589470	Balan Bihul	10326955		exact
+Madhesh Pradesh	Saptari	4589470	Bishnupur	10328842		exact
+Madhesh Pradesh	Saptari	4589470	Bode Barsain	10326954	Bode Parsain	similar
+Madhesh Pradesh	Saptari	4589470	Chhinnamasta	10328847		exact
+Madhesh Pradesh	Saptari	4589470	Dakneshwori	10328083		exact
+Madhesh Pradesh	Saptari	4589470	Hanumannagar Kankalini	10328846	Hannumannagar Kankalini	similar
+Madhesh Pradesh	Saptari	4589470	Kanchanrup	10328845		exact
+Madhesh Pradesh	Saptari	4589470	Khadak	10328454		exact
+Madhesh Pradesh	Saptari	4589470	Mahadeva	10328849		exact
+Madhesh Pradesh	Saptari	4589470	Rajbiraj	10321399		exact
+Madhesh Pradesh	Saptari	4589470	Rajgadh	10328843		exact
+Madhesh Pradesh	Saptari	4589470	Rupani	10328457		exact
+Madhesh Pradesh	Saptari	4589470	Saptakoshi	10328844		exact
+Madhesh Pradesh	Saptari	4589470	Shambhunath	10328094		exact
+Madhesh Pradesh	Saptari	4589470	Surunga	10328455		exact
+Madhesh Pradesh	Saptari	4589470	Tilathi Koiladi	10328848	Tilathi Keiladi	similar
+Madhesh Pradesh	Saptari	4589470	Tirahut	10328453		exact
+Madhesh Pradesh	Sarlahi	4589419	Bagmati	10532308		exact
+Madhesh Pradesh	Sarlahi	4589419	Balara	10532292		exact
+Madhesh Pradesh	Sarlahi	4589419	Barahathawa	10532298		exact
+Madhesh Pradesh	Sarlahi	4589419	Basbariya	10532296		exact
+Madhesh Pradesh	Sarlahi	4589419	Bishnu	10532290		exact
+Madhesh Pradesh	Sarlahi	4589419	Bramhapuri	10532301		exact
+Madhesh Pradesh	Sarlahi	4589419	Chakraghatta	10532291		exact
+Madhesh Pradesh	Sarlahi	4589419	Chandranagar	10532302		exact
+Madhesh Pradesh	Sarlahi	4589419	Dhankaul	10532295		exact
+Madhesh Pradesh	Sarlahi	4589419	Godaita	10532293		exact
+Madhesh Pradesh	Sarlahi	4589419	Haripur	10532303		exact
+Madhesh Pradesh	Sarlahi	4589419	Haripurwa	10532304		exact
+Madhesh Pradesh	Sarlahi	4589419	Hariwan	10532307		exact
+Madhesh Pradesh	Sarlahi	4589419	Ishworpur	10532305		exact
+Madhesh Pradesh	Sarlahi	4589419	Kabilasi	10532300		exact
+Madhesh Pradesh	Sarlahi	4589419	Kaudena	10532297		exact
+Madhesh Pradesh	Sarlahi	4589419	Lalbandi	10532306		exact
+Madhesh Pradesh	Sarlahi	4589419	Malangawa	10532299		exact
+Madhesh Pradesh	Sarlahi	4589419	Parsa	10532289		exact
+Madhesh Pradesh	Sarlahi	4589419	Ramnagar	10532294		exact
+Bagmati Pradesh	Sindhuli	4589420	Dudhouli	10442752	Dudhauli	similar
+Bagmati Pradesh	Sindhuli	4589420	Ghanglekh	10442746		exact
+Bagmati Pradesh	Sindhuli	4589420	Golanjor	10442749		exact
+Bagmati Pradesh	Sindhuli	4589420	Hariharpurgadhi	10442744		exact
+Bagmati Pradesh	Sindhuli	4589420	Kamalamai	10442748		exact
+Bagmati Pradesh	Sindhuli	4589420	Marin	10442745		exact
+Bagmati Pradesh	Sindhuli	4589420	Phikkal	10442751		exact
+Bagmati Pradesh	Sindhuli	4589420	Sunkoshi	10442747		exact
+Bagmati Pradesh	Sindhuli	4589420	Tinpatan	10442750		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Balefi	10534609		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Barhabise	10534607		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Bhotekoshi	10534613		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Chautara SangachokGadhi	10534608	Chautara Sangachok Gadhi	similar
+Bagmati Pradesh	Sindhupalchok	4583254	Helambu	10534616		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Indrawati	10534617		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Jugal	10534614		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Lisangkhu	10534611	Lisangkhu Pakhar	review
+Bagmati Pradesh	Sindhupalchok	4583254	Melamchi	10534618		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Panchpokhari Thangpal	10534615		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Sunkoshi	10534610		exact
+Bagmati Pradesh	Sindhupalchok	4583254	Tripurasundari	10534612		exact
+Madhesh Pradesh	Siraha	4589471	Arnama	10424763		exact
+Madhesh Pradesh	Siraha	4589471	Aurahi	10424761		exact
+Madhesh Pradesh	Siraha	4589471	Bariyarpatti	10424762		exact
+Madhesh Pradesh	Siraha	4589471	Bhagawanpur	10423322		exact
+Madhesh Pradesh	Siraha	4589471	Bishnupur	10424760		exact
+Madhesh Pradesh	Siraha	4589471	Dhangadhimai	10424767		exact
+Madhesh Pradesh	Siraha	4589471	Golbazar	10424765		exact
+Madhesh Pradesh	Siraha	4589471	Kalyanpur	10424758		exact
+Madhesh Pradesh	Siraha	4589471	Karjanha	10424756		exact
+Madhesh Pradesh	Siraha	4589471	Lahan	10423319		exact
+Madhesh Pradesh	Siraha	4589471	Laxmipur Patari	10423320	Lakshmipur Patari	similar
+Madhesh Pradesh	Siraha	4589471	Mirchaiya	10424757		exact
+Madhesh Pradesh	Siraha	4589471	Naraha	10424764		exact
+Madhesh Pradesh	Siraha	4589471	Nawarajpur	10423321		exact
+Madhesh Pradesh	Siraha	4589471	Sakhuwanankarkatti	10423323		exact
+Madhesh Pradesh	Siraha	4589471	Siraha	10424759		exact
+Madhesh Pradesh	Siraha	4589471	Sukhipur	10424766		exact
+Koshi Pradesh	Solukhumbu	4589473	Khumbupasanglahmu	10420458	Khumbu Pasang Lhamu	similar
+Koshi Pradesh	Solukhumbu	4589473	Likhupike	10420455		exact
+Koshi Pradesh	Solukhumbu	4589473	Maapya Dudhkoshi	10420459	Mapya Dudhkoshi	similar
+Koshi Pradesh	Solukhumbu	4589473	Mahakulung	10420460		exact
+Koshi Pradesh	Solukhumbu	4589473	Nechasalyan	10420456		exact
+Koshi Pradesh	Solukhumbu	4589473	Solududhakunda	10420457	Solududhkunda	similar
+Koshi Pradesh	Solukhumbu	4589473	Sotang	10420461		exact
+Koshi Pradesh	Solukhumbu	4589473	Thulung Dudhkoshi	10420462		exact
+Koshi Pradesh	Sunsari	4589472	Barahchhetra	12379915	Barahaksetra	review
+Koshi Pradesh	Sunsari	4589472	Barju	12380135		exact
+Koshi Pradesh	Sunsari	4589472	Bhokraha Narsing	12380138	Bhokraha Narsinha	similar
+Koshi Pradesh	Sunsari	4589472	Dewanganj	12380137		exact
+Koshi Pradesh	Sunsari	4589472	Dharan	12379917		exact
+Koshi Pradesh	Sunsari	4589472	Duhabi	12380141		exact
+Koshi Pradesh	Sunsari	4589472	Gadhi	10472479		exact
+Koshi Pradesh	Sunsari	4589472	Harinagar	12380139	Harinagara	similar
+Koshi Pradesh	Sunsari	4589472	Inaruwa	12380012		exact
+Koshi Pradesh	Sunsari	4589472	Itahari	12379916		exact
+Koshi Pradesh	Sunsari	4589472	Koshi	12380140		exact
+Koshi Pradesh	Sunsari	4589472	Ramdhuni	12380011		exact
+Karnali Pradesh	Surkhet	4586369	Barahtal	10488783		exact
+Karnali Pradesh	Surkhet	4586369	Bheriganga	10488780		exact
+Karnali Pradesh	Surkhet	4586369	Birendranagar	10488781		exact
+Karnali Pradesh	Surkhet	4586369	Chaukune	10488784	Chaukure	similar
+Karnali Pradesh	Surkhet	4586369	Chingad	10488777		exact
+Karnali Pradesh	Surkhet	4586369	Gurbhakot	10488778		exact
+Karnali Pradesh	Surkhet	4586369	Lekbeshi	10488779		exact
+Karnali Pradesh	Surkhet	4586369	Panchpuri	10488782		exact
+Karnali Pradesh	Surkhet	4586369	Simta	10488776		exact
+Gandaki Pradesh	Syangja	5691338	Aandhikhola	10521982		exact
+Gandaki Pradesh	Syangja	5691338	Arjunchaupari	10521983		exact
+Gandaki Pradesh	Syangja	5691338	Bhirkot	10521423		exact
+Gandaki Pradesh	Syangja	5691338	Biruwa	10521979		exact
+Gandaki Pradesh	Syangja	5691338	Chapakot	10521424		exact
+Gandaki Pradesh	Syangja	5691338	Galyang	10521425		exact
+Gandaki Pradesh	Syangja	5691338	Harinas	10521978		exact
+Gandaki Pradesh	Syangja	5691338	Kaligandagi	10521426		exact
+Gandaki Pradesh	Syangja	5691338	Phedikhola	10521981	Phedhikhola	similar
+Gandaki Pradesh	Syangja	5691338	Putalibazar	10521980		exact
+Gandaki Pradesh	Syangja	5691338	Waling	10521984		exact
+Gandaki Pradesh	Tanahu	4588151	Anbukhaireni	12405036	Aanbu Khaireni	similar
+Gandaki Pradesh	Tanahu	4588151	Bandipur	12405037		exact
+Gandaki Pradesh	Tanahu	4588151	Bhanu	12405045		exact
+Gandaki Pradesh	Tanahu	4588151	Bhimad	12405041		exact
+Gandaki Pradesh	Tanahu	4588151	Byas	12405044		exact
+Gandaki Pradesh	Tanahu	4588151	Devghat	12405038		exact
+Gandaki Pradesh	Tanahu	4588151	Ghiring	12405040		exact
+Gandaki Pradesh	Tanahu	4588151	Myagde	12405043		exact
+Gandaki Pradesh	Tanahu	4588151	Rhishing	12405039	Rishing	similar
+Gandaki Pradesh	Tanahu	4588151	Shuklagandaki	12405042		exact
+Koshi Pradesh	Taplejung	4589478	Aathrai Tribeni	10419775		exact
+Koshi Pradesh	Taplejung	4589478	Maiwakhola	10419776		exact
+Koshi Pradesh	Taplejung	4589478	Meringden	10419777		exact
+Koshi Pradesh	Taplejung	4589478	Mikwakhola	10419778		exact
+Koshi Pradesh	Taplejung	4589478	Pathivara Yangwarak	10419783	Pathibhara Yangwarak	similar
+Koshi Pradesh	Taplejung	4589478	Phaktanglung	10419779		exact
+Koshi Pradesh	Taplejung	4589478	Phungling	10419782		exact
+Koshi Pradesh	Taplejung	4589478	Sidingba	10419781		exact
+Koshi Pradesh	Taplejung	4589478	Sirijangha	10419780		exact
+Koshi Pradesh	Terhathum	4589465	Aathrai	12378779		exact
+Koshi Pradesh	Terhathum	4589465	Chhathar	12378774		exact
+Koshi Pradesh	Terhathum	4589465	Laligurans	12378775		exact
+Koshi Pradesh	Terhathum	4589465	Menchayam	12378778	Menchayayem	similar
+Koshi Pradesh	Terhathum	4589465	Myanglung	12378776		exact
+Koshi Pradesh	Terhathum	4589465	Phedap	12378777		exact
+Koshi Pradesh	Udayapur	4589462	Belaka	10414312		exact
+Koshi Pradesh	Udayapur	4589462	Chaudandigadhi	10414311		exact
+Koshi Pradesh	Udayapur	4589462	Katari	10414307		exact
+Koshi Pradesh	Udayapur	4589462	Limchungbung	10414305		exact
+Koshi Pradesh	Udayapur	4589462	Rautamai	10414309		exact
+Koshi Pradesh	Udayapur	4589462	Tapli	10414306		exact
+Koshi Pradesh	Udayapur	4589462	Triyuga	10414310		exact
+Koshi Pradesh	Udayapur	4589462	Udayapurgadhi	10414308		exact

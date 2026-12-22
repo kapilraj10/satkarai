@@ -1,0 +1,12 @@
+# Used by the optional `proxy` compose profile. Set SATKAR_DOMAIN in .env (DNS must point at the VPS).
+{$SATKAR_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	request_body {
+		max_size 1MB
+	}
+	reverse_proxy web:3000
+}

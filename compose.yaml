@@ -1,0 +1,187 @@
+# Satkar AI production stack for a single 8 GB VPS. See DEPLOYMENT.md.
+# Memory budget (limits): db 2g, redis 512m, api 768m, web 768m, worker 1280m (maintenance limit),
+# monitor 128m, docker-metrics 64m, caddy 128m.
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+x-app: &app
+  image: ${SATKAR_IMAGE:-satkar:local}
+  build: .
+  restart: unless-stopped
+  mem_limit: 768m
+  <<: *logging
+x-geo: &geo
+  image: ${SATKAR_GEO_IMAGE:-satkar-geo:local}
+  build: ./geo
+  mem_limit: 1280m
+  cpus: 2
+  <<: *logging
+  depends_on:
+    db: {condition: service_healthy}
+  volumes: [mapcache:/cache]
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: satkar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    command: postgres -c shared_buffers=384MB -c max_connections=40 -c work_mem=4MB
+    volumes: [pgdata:/var/lib/postgresql]
+    mem_limit: 2g
+    <<: *logging
+    healthcheck:
+      test: ["CMD","pg_isready","-U","satkar"]
+      interval: 5s
+      retries: 12
+  redis:
+    image: redis:7-alpine
+    command: redis-server --maxmemory 192mb --maxmemory-policy noeviction --appendonly yes
+    restart: unless-stopped
+    volumes: [cache:/data]
+    mem_limit: 512m
+    <<: *logging
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+  api:
+    volumes: ["./providers:/data:ro"]
+    <<: *app
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    environment:
+      API_HOST: 0.0.0.0
+      NODE_OPTIONS: --max-old-space-size=384
+      DATABASE_URL: postgresql://satkar:${POSTGRES_PASSWORD}@db:5432/satkar
+      REDIS_URL: redis://redis:6379
+      # Encrypts stored AI provider keys. Changing it makes stored keys unreadable (re-enter them).
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET (openssl rand -hex 32)}
+      PUBLIC_SOURCE_HOSTS: ${PUBLIC_SOURCE_HOSTS:-}
+      DISCOVERY_SEARCH_URL: ${DISCOVERY_SEARCH_URL:-}
+      DISCOVERY_SEARCH_TOKEN: ${DISCOVERY_SEARCH_TOKEN:-}
+      OSM_LIVE: ${OSM_LIVE:-false}
+      OSM_OVERPASS_URL: ${OSM_OVERPASS_URL:-}
+      API_RATE_LIMIT: ${API_RATE_LIMIT:-600}
+    command: ["sh","-c","node api/migrate.js && exec node dist/main.js"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+  # Research worker: always running, idle until Settings → Autonomous research is switched on.
+  # One district at a time; each preprocessing child is stopped above Settings → memory limit (default 768 MiB).
+  worker:
+    <<: *geo
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+      api: {condition: service_healthy}
+    stop_grace_period: 30s
+    environment:
+      DATABASE_URL: postgresql://satkar:${POSTGRES_PASSWORD}@db:5432/satkar
+      GEO_CACHE: /cache
+      GEO_WORK: /cache/work
+    entrypoint: ["python","worker.py"]
+  # Manual maintenance (one-off): docker compose --profile maintenance run --rm maps ...
+  maps:
+    <<: *geo
+    profiles: [maintenance]
+    environment:
+      DATABASE_URL: postgresql://satkar:${POSTGRES_PASSWORD}@db:5432/satkar
+      GEO_CACHE: /cache
+  web:
+    <<: *app
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    command: ["node_modules/.bin/next","start","web","-H","0.0.0.0"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+  # Monitoring collector: samples host, container and application metrics into PostgreSQL every
+  # Settings → Monitoring → interval (default 30 s). Read-only mounts only; no Docker socket, no shell.
+  monitor:
+    image: ${SATKAR_IMAGE:-satkar:local}
+    restart: unless-stopped
+    <<: *logging
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["node","dist/collector.js"]
+    mem_limit: 128m
+    cpus: 0.25
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [default, metrics]
+    environment:
+      NODE_OPTIONS: --max-old-space-size=64
+      DATABASE_URL: postgresql://satkar:${POSTGRES_PASSWORD}@db:5432/satkar
+      REDIS_URL: redis://redis:6379
+      HOST_PROC: /host/proc
+      HOST_ETC: /host/etc
+      MONITOR_DISKS: "Server disk (application)=/host/backups;Docker data (map cache volume)=/host/geo"
+      MONITOR_GEO_DIR: /host/geo
+      MONITOR_BACKUP_DIR: /host/backups
+      MONITOR_API_URL: http://api:3001
+      MONITOR_WEB_URL: http://web:3000
+      MONITOR_DOCKER_URL: http://docker-metrics:9101
+    volumes:
+      - /proc:/host/proc:ro
+      - /etc/hostname:/host/etc/hostname:ro
+      - /etc/os-release:/host/etc/os-release:ro
+      - mapcache:/host/geo:ro
+      - ${BACKUP_DIR:-./backups}:/host/backups:ro
+  # The only service with the Docker socket. Answers three GET paths with sanitized summaries of this
+  # Compose project's containers and volumes, on an internal network that only the collector joins.
+  docker-metrics:
+    image: ${SATKAR_IMAGE:-satkar:local}
+    restart: unless-stopped
+    <<: *logging
+    command: ["node","dist/dockermetrics.js"]
+    user: "0:0" # socket access as its owner; all capabilities dropped, read-only filesystem
+    mem_limit: 64m
+    cpus: 0.1
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [metrics]
+    environment:
+      NODE_OPTIONS: --max-old-space-size=32
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:9101/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  # Optional HTTPS reverse proxy (automatic Let's Encrypt). Off by default so it never takes ports 80/443
+  # from another application on the VPS: docker compose --profile proxy up -d
+  caddy:
+    image: caddy:2-alpine
+    profiles: [proxy]
+    restart: unless-stopped
+    depends_on: [web]
+    ports: ["80:80","443:443"]
+    environment:
+      SATKAR_DOMAIN: ${SATKAR_DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    mem_limit: 128m
+    <<: *logging
+networks:
+  default:
+  # Internal only: no route outside Docker. Joined by monitor and docker-metrics only.
+  metrics:
+    internal: true
+volumes:
+  pgdata:
+  mapcache:
+  cache:
+  caddydata:
