@@ -1,0 +1,41 @@
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: geo/requirements.txt}
+      - name: PostgreSQL 18 and Redis binaries (tests start their own disposable instances)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common redis-server
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-18
+          sudo systemctl stop postgresql redis-server || true
+      - run: npm ci
+      - run: pip install --only-binary=:all: -r geo/requirements.txt
+      - run: npm run build
+      - name: API, provider, geo and worker tests
+        run: GEO_PYTHON=python bash tests/local.sh
+      - name: Dashboard end-to-end (Chrome, synthetic data)
+        run: |
+          npm install --no-save playwright-core@1
+          GEO_PYTHON=python PLAYWRIGHT_DIR=. bash tests/dashboard.sh
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose file is valid
+        run: cp .env.example .env && docker compose config -q
+      - name: Images build
+        run: docker compose build
