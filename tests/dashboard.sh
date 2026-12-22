@@ -12,13 +12,12 @@ cleanup(){
  node -e 'require("fs").rmSync(process.argv[1],{recursive:true})' "$tmp"
 }
 trap cleanup EXIT
-openssl rand -hex 24 > "$tmp/password"
-initdb -D "$tmp/db" -U test --pwfile="$tmp/password" -A scram-sha-256 >/dev/null
-pg_ctl -D "$tmp/db" -o "-p 55440 -k $tmp -h 127.0.0.1" -l "$tmp/postgres.log" start >/dev/null
+source tests/postgres.sh
+start_test_postgres "$tmp"
 redis-server --bind 127.0.0.1 --port 56390 --dir "$tmp" --save '' > "$tmp/redis.log" &
 redis_pid=$!
 export DISCOVERY_DIR="$tmp" OSM_LIVE=false OSM_OVERPASS_URL= DISCOVERY_SEARCH_URL= DISCOVERY_SEARCH_TOKEN=
-export DATABASE_URL="postgresql://test:$(cat "$tmp/password")@127.0.0.1:55440/postgres" REDIS_URL=redis://127.0.0.1:56390
+export REDIS_URL=redis://127.0.0.1:56390
 export API_PORT=${API_PORT:-3001} PUBLIC_SOURCE_HOSTS=www.openstreetmap.org
 export APP_SECRET=$(openssl rand -hex 32) ADMIN_PASSWORD=$(openssl rand -hex 16) VIEWER_PASSWORD=$(openssl rand -hex 16)
 export GEO_PYTHON="${GEO_PYTHON:-python3}" GEO_CACHE="$tmp/geo-cache" GEO_WORK="$tmp/geo-work"
