@@ -1,0 +1,4 @@
+services:
+  api:
+    # Never mount local provider data in the disposable test stack.
+    volumes: !reset []

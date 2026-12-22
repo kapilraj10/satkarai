@@ -22,7 +22,10 @@ jobs:
           sudo apt-get install -y postgresql-18
           sudo systemctl stop postgresql redis-server || true
       - run: npm ci
-      - run: pip install --only-binary=:all: -r geo/requirements.txt
+      - name: Install geo dependencies
+        run: |
+          pip install --only-binary=:all: -r geo/requirements.txt
+      - run: npm run typecheck
       - run: npm run build
       - name: API, provider, geo and worker tests
         run: GEO_PYTHON=python bash tests/local.sh
@@ -35,7 +38,5 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Compose file is valid
-        run: cp .env.example .env && docker compose config -q
-      - name: Images build
-        run: docker compose build
+      - name: Build and start production images and verify readiness
+        run: bash tests/docker.sh

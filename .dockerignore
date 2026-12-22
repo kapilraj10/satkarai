@@ -16,3 +16,8 @@ __pycache__/
 *.pbf
 *.part
 web/.next-test
+
+**/.env*
+backups/
+*.sql.gz
+.venv/

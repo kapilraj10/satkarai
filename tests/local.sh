@@ -23,8 +23,8 @@ export DATABASE_URL="postgresql://test:$(cat "$tmp/password")@127.0.0.1:$PG_PORT
 sleep 1
 kill -0 "$redis_pid"
 node tests/upgrade.js
-node api/migrate.js
-node api/migrate.js
+node dist/migrate.js
+node dist/migrate.js
 # Map tooling needs osmium, shapely and psycopg (geo/requirements.txt).
 export GEO_PYTHON="${GEO_PYTHON:-python3}"
 "$GEO_PYTHON" tests/geo_test.py

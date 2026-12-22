@@ -318,5 +318,15 @@ stored key. Every change is written to the audit log.
 
 ## 8. Continuous integration
 
-`.github/workflows/ci.yml` runs the API, provider, geo, worker and dashboard tests on every push and pull
-request. It also validates the compose file and builds the images. It never deploys.
+On pushes to main and pull requests, `.github/workflows/ci.yml` runs typechecking, the production
+build and the API, provider, geo, worker and dashboard tests. It never deploys.
+
+Run `bash tests/docker.sh` to repeat the Docker job locally. It builds both production images,
+starts a disposable Compose project, checks the API and web health endpoints, reruns the migrations,
+compares the migration ledger with the SQL files, checks Redis and waits for a worker heartbeat.
+It uses random credentials and removes its own test volumes when finished.
+
+For an existing installation, keep the same Compose project, volumes and `.env` including `APP_SECRET`.
+Back up the database before updating. Rebuild the images and recreate the services with the matching
+Compose file. The API image starts in `/app`, runs `node dist/migrate.js` against `/app/db` and starts
+`node dist/main.js` only on success. Remove any obsolete override that invokes `api/migrate.js`.

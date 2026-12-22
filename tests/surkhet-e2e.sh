@@ -23,8 +23,8 @@ export DISCOVERY_DIR="$tmp" OSM_LIVE=false OSM_OVERPASS_URL= DISCOVERY_SEARCH_UR
 export DATABASE_URL="postgresql://test:$(cat "$tmp/password")@127.0.0.1:${TEST_PG_PORT:-55438}/postgres" REDIS_URL=redis://127.0.0.1:${TEST_REDIS_PORT:-56389} API_PORT=${API_PORT:-3001}
 export PUBLIC_SOURCE_HOSTS=www.openstreetmap.org E2E_PASSWORD=$(openssl rand -hex 16)
 sleep 1
-node api/migrate.js
-node api/migrate.js
+node dist/migrate.js
+node dist/migrate.js
 printf '%s' "$E2E_PASSWORD" | node dist/user.js e2e@example.org sales
 q(){ psql "$DATABASE_URL" -XAtqc "$1"; }
 # Reproduce the earlier state: a disabled live provider and a completed 10-listing Overpass sample.

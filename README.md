@@ -44,7 +44,7 @@ docker compose logs api
 curl -f http://127.0.0.1:3000/api/health
 ```
 
-Store the dump privately outside the build context. Startup applies [002_discovery.sql](db/002_discovery.sql) once under a migration lock and backfills source references. For a non-Docker installation export DATABASE_URL, REDIS_URL and DISCOVERY_DIR, then run npm run migrate and npm run build before restarting both services. Roll back by restoring the verified backup into a separate database with the previous app version.
+Store the dump privately outside the build context. Startup applies [002_discovery.sql](db/002_discovery.sql) once under a migration lock and backfills source references. For a non-Docker installation export DATABASE_URL, REDIS_URL and DISCOVERY_DIR, then run npm run build and npm run migrate before restarting both services. Roll back by restoring the verified backup into a separate database with the previous app version.
 
 ## Discover and review
 

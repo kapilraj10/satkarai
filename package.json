@@ -3,10 +3,11 @@
   "private": true,
   "scripts": {
     "build": "tsc && next build web --webpack",
+    "typecheck": "tsc --noEmit",
     "api": "node dist/main.js",
     "web": "next start web",
     "dev": "next dev web",
-    "migrate": "node api/migrate.js",
+    "migrate": "node dist/migrate.js",
     "test": "tsc && node --test tests/*.test.js"
   },
   "dependencies": {

@@ -26,7 +26,7 @@ export GEO_SOURCE_URL="synthetic-fixture://tests/fixtures/make_pbf.py"
 mkdir -p "$GEO_CACHE" "$GEO_WORK"
 "$GEO_PYTHON" tests/fixtures/make_pbf.py "$GEO_CACHE" >/dev/null
 sleep 1
-node api/migrate.js
+node dist/migrate.js
 printf '%s' "$ADMIN_PASSWORD" | node dist/user.js admin@example.org admin
 printf '%s' "$VIEWER_PASSWORD" | node dist/user.js viewer@example.org viewer
 node dist/main.js > "$tmp/api.log" 2>&1 &

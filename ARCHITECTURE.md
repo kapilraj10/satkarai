@@ -6,7 +6,7 @@ One Satkar HMS team shares one database. All roles see the same hotels and campa
 
 - The Next.js App Router renders the workspace in web/app. Same-origin /api requests pass through the Next rewrite to NestJS. Docker sets API_ORIGIN at build time. Only the web service publishes a loopback port.
 - The NestJS application in api/main.ts combines a controller and transactional storage service. Security helpers live in api/security.ts, offline provisioning in api/user.ts and listing validation in api/sources.ts. Logical domains share one process and pool.
-- PostgreSQL is authoritative. api/migrate.js serializes ordered SQL migrations with an advisory lock and records applied filenames. Add migrations in new numbered files. Back up before schema changes.
+- PostgreSQL is authoritative. api/migrate.ts serializes ordered SQL migrations with an advisory lock and records applied filenames. Add migrations in new numbered files. Back up before schema changes.
 - Redis counts login attempts over 15 minutes per email (8) and peer IP (80). Behind Next the IP quota can be shared across users. BullMQ runs a single discovery worker inside the API process. Readiness checks PostgreSQL and the queue. There is no delivery worker.
 
 ## Records and invariants

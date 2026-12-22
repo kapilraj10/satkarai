@@ -1,5 +1,8 @@
-const { Client } = require("pg");
-const fs = require("node:fs");
+import { Client } from "pg";
+import fs from "node:fs";
+import { join } from "node:path";
+
+const directory = join(__dirname, "..", "db");
 async function migrate() {
   if (!process.env.DATABASE_URL) throw Error("Missing DATABASE_URL");
   const db = new Client({ connectionString: process.env.DATABASE_URL });
@@ -11,7 +14,7 @@ async function migrate() {
       "CREATE TABLE IF NOT EXISTS migrations (name text PRIMARY KEY)",
     );
     for (const name of fs
-      .readdirSync("db")
+      .readdirSync(directory)
       .filter((n) => n.endsWith(".sql"))
       .sort()) {
       const result = await db.query(
@@ -19,7 +22,7 @@ async function migrate() {
         [name],
       );
       if (result.rowCount)
-        await db.query(fs.readFileSync("db/" + name, "utf8"));
+        await db.query(fs.readFileSync(join(directory, name), "utf8"));
     }
     await db.query("COMMIT");
   } finally {
